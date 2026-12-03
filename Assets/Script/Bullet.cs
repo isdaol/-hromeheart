@@ -30,7 +30,8 @@ public class Bullet : MonoBehaviour
 
         if (boss != null)
         {
-            boss.TakeDamage(stats.damage);
+            Vector2 contact = other.ClosestPoint(transform.position);
+            boss.TakeDamage(stats.damage, new Vector3(contact.x, contact.y, transform.position.z));
             Destroy(gameObject);
         }
     }

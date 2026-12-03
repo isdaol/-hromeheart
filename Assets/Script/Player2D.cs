@@ -13,6 +13,10 @@ public class Player2D : MonoBehaviour
     public AudioClip coinSound;
     public GameObject victoryOverlay;
 
+    [Header("Landing Dust")]
+    [Tooltip("Height above the bottom of the current sprite, as a fraction of its height.")]
+    [SerializeField, Range(0f, 1f)] private float landingDustHeight = 0.05f;
+
     private float nextShotTime;
 
     private Rigidbody2D rb;
@@ -20,6 +24,7 @@ public class Player2D : MonoBehaviour
     private SpriteRenderer spriteRenderer;
 
     private bool onGround;
+    private float nextLandingEffectTime;
     private int coins;
     private int coinsTotal;
 
@@ -48,6 +53,7 @@ public class Player2D : MonoBehaviour
 
     void Start()
     {
+        GameParticles.Prepare();
         coinsTotal = GameObject.FindGameObjectsWithTag("Coin").Length;
         Debug.Log("Coins in this level: " + coinsTotal);
     }
@@ -101,7 +107,7 @@ public class Player2D : MonoBehaviour
         if (transform.position.y < -6f)
         {
             Debug.Log("Player fell!");
-            GameSounds.RestartAfterDefeat();
+            GameSounds.RestartAfterDefeat(transform.position);
         }
     }
 
@@ -153,6 +159,7 @@ public class Player2D : MonoBehaviour
         if (other.CompareTag("Coin"))
         {
             GameSounds.PlayGameplayEffect(coinSound);
+            GameParticles.PlayPickup(other.bounds.center);
 
             Destroy(other.gameObject);
             coins++;
@@ -219,8 +226,10 @@ public class Player2D : MonoBehaviour
             return;
         }
 
+        LastHeartFeedback.Cancel();
         Time.timeScale = 0f;
         victoryOverlay.SetActive(true);
+        GameParticles.PlayVictory(victoryOverlay);
         GameSounds.PlayVictory();
     }
 
@@ -236,18 +245,41 @@ public class Player2D : MonoBehaviour
         {
             onGround = true;
             animator.SetBool("IsJumping", false);
+            PlayLandingEffect(other);
         }
 
         if (other.gameObject.CompareTag("Enemy"))
         {
             Debug.Log("Game over");
-            GameSounds.RestartAfterDefeat();
+            GameSounds.RestartAfterDefeat(transform.position);
         }
 
         if (other.gameObject.CompareTag("Spikes"))
         {
             Debug.Log("You hit the spikes!");
-            GameSounds.RestartAfterDefeat();
+            GameSounds.RestartAfterDefeat(transform.position);
+        }
+    }
+
+    private void PlayLandingEffect(Collision2D collision)
+    {
+        if (Time.time < nextLandingEffectTime)
+            return;
+
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            ContactPoint2D contact = collision.GetContact(i);
+            float impactSpeed = Mathf.Abs(Vector2.Dot(collision.relativeVelocity, contact.normal));
+            if (contact.normal.y < 0.55f || impactSpeed < 1.25f)
+                continue;
+
+            // The collider sits well above the robot's feet in the first three levels.
+            Bounds spriteBounds = spriteRenderer.bounds;
+            float feetY = Mathf.Lerp(spriteBounds.min.y, spriteBounds.max.y, landingDustHeight);
+            Vector3 feet = new Vector3(spriteBounds.center.x, feetY, transform.position.z);
+            nextLandingEffectTime = Time.time + 0.12f;
+            GameParticles.PlayLanding(feet);
+            break;
         }
     }
 }
