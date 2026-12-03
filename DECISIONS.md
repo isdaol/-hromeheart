@@ -19,3 +19,10 @@
 - 2026-11-24 The original enemy warning clips were longer than the wind-up. I kept short versions so players hear the cue before the attack.
 - 2026-11-24 I made the Music and SFX sliders in Unity and asked Codex to connect them to separate mixer groups and save both values.
 - 2026-11-24 I  softened the music on pause and vary the pitch of repeated effects. The pause snapshot changes a separate group so it preserves the user's volume setting.
+
+## Week 14 — Assignment 13: Juice Pass
+
+- 2026-11-30 I used AI to create five particle sprites and understand the assignment requirements.
+- 2026-11-30 The landing dust first appeared too high. I based its position on the robot sprite so the puff starts near the feet.
+- 2026-11-30 I made the effects editable in the Unity Inspector and set camera shake and hit stop to trigger when a hit leaves the player with one heart.
+- 2026-12-03 I published the Juice Pass in commit [`456eb9d`](https://github.com/isdaol/-hromeheart/commit/456eb9dec908a484dba7371b55b02caa1b7f3fd9). It includes the five particle effects, the boss flash, post-processing, and the FPS counter.
