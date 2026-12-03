@@ -25,6 +25,7 @@ public class PauseController : MonoBehaviour
             return;
         }
 
+        LastHeartFeedback.Cancel();
         pauseOverlay.SetActive(true);
         if (pauseButton != null)
             pauseButton.SetActive(false);

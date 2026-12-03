@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4620895896333140101
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4620895896333140102}
+  - component: {fileID: 4620895896333140103}
+  - component: {fileID: 4620895896333140104}
+  m_Layer: 0
+  m_Name: ChromeheartEffects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4620895896333140102
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4620895896333140101}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4620895896333140103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4620895896333140101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa961754f25b4deabb9c95d021ef0d12, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::GameParticles
+  hit:
+    prefab: {fileID: 6875625179090221089, guid: 0f6035766293348dd99deed9e6a10271, type: 3}
+    offset: {x: 0, y: 0}
+  pickup:
+    prefab: {fileID: 5511438352789296142, guid: d668384a1b83d4838b135d86ec155d25, type: 3}
+    offset: {x: 0, y: 0}
+  death:
+    prefab: {fileID: 339870479257129603, guid: 944f439ed1d7f49d3b5dce4bf5afa5ab, type: 3}
+    offset: {x: 0, y: 0}
+  landing:
+    prefab: {fileID: 5255701662559613015, guid: 055e3f3b1d02b4ef188e103cacbe8d2e, type: 3}
+    offset: {x: 0, y: 0}
+  deathVisibleArea:
+    serializedVersion: 2
+    x: 0.07
+    y: 0.13
+    width: 0.86
+    height: 0.77
+  victory: {fileID: 1819443464146835402, guid: 6e5bdcbffbe4048659aa410df3081476, type: 3}
+--- !u!114 &4620895896333140104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4620895896333140101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 838f764806ab45b7bc0eb7d2372c3161, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LastHeartFeedback
+  hitStopDuration: 0.05
+  shakeDuration: 0.18
+  shakeDistance: 0.16
+  shakeFrequency: 10

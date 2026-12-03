@@ -56,8 +56,15 @@ public class Health : MonoBehaviour
             return;
         }
 
+        if (damage > 0)
+            GameParticles.PlayHit(transform.position);
+
+        bool lastHeartHit = damage > 0 && currentHealth == 1;
+        if (lastHeartHit)
+            LastHeartFeedback.Play();
+
         GameSounds.PlayGameplayEffect(damageSound);
-        StartCoroutine(InvincibilityCoroutine());
+        StartCoroutine(InvincibilityCoroutine(lastHeartHit));
     }
 
     public void Heal(int amount)
@@ -89,9 +96,12 @@ public class Health : MonoBehaviour
         }
     }
 
-    IEnumerator InvincibilityCoroutine()
+    IEnumerator InvincibilityCoroutine(bool lastHeartHit)
     {
         isInvincible = true;
+        if (lastHeartHit && Time.timeScale == 0f)
+            yield return new WaitUntil(() => Time.timeScale > 0f);
+
         float elapsed = 0f;
 
         while (elapsed < stats.invincibilityDuration)
@@ -113,6 +123,6 @@ public class Health : MonoBehaviour
     {
         Debug.Log("Game Over! Restarting level.");
 
-        GameSounds.RestartAfterDefeat();
+        GameSounds.RestartAfterDefeat(transform.position);
     }
 }

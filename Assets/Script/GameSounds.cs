@@ -266,7 +266,7 @@ public sealed class GameSounds : MonoBehaviour
             instance.resultSource.PlayOneShot(instance.victory, 0.8f);
     }
 
-    public static void RestartAfterDefeat()
+    public static void RestartAfterDefeat(Vector3 effectPosition)
     {
         string sceneName = SceneManager.GetActiveScene().name;
 
@@ -280,11 +280,13 @@ public sealed class GameSounds : MonoBehaviour
             return;
 
         instance.defeatedScene = sceneName;
+        GameParticles.PlayDeath(effectPosition);
         instance.StartCoroutine(instance.PlayDeathAndRestart(sceneName));
     }
 
     private IEnumerator PlayDeathAndRestart(string sceneName)
     {
+        LastHeartFeedback.Cancel();
         Time.timeScale = 0f;
         StopGameplaySounds();
         resultSource.Stop();
