@@ -21,6 +21,7 @@ public class Health : MonoBehaviour
     private SpriteRenderer spriteRenderer;
 
     public int CurrentHealth => currentHealth;
+    public bool CanHeal => stats != null && currentHealth > 0 && currentHealth < stats.maxHealth;
 
     void Awake()
     {

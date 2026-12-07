@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
@@ -5,34 +6,62 @@ public class Bullet : MonoBehaviour
     [Header("Data")]
     [SerializeField] private ProjectileStats stats;
 
-    void Start()
+    private Rigidbody2D body;
+    private Action<Bullet> returnToPool;
+    private float expiresAt;
+    private bool flying;
+
+    void Awake()
     {
+        body = GetComponent<Rigidbody2D>();
+    }
+
+    public void Launch(Vector3 position, Quaternion rotation, Action<Bullet> release)
+    {
+        returnToPool = release;
         if (stats == null)
         {
             Debug.LogError("ProjectileStats is not assigned.", this);
-            enabled = false;
+            returnToPool(this);
             return;
         }
 
-        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        transform.SetPositionAndRotation(position, rotation);
+        expiresAt = Time.time + stats.lifetime;
+        flying = true;
+        gameObject.SetActive(true);
 
-        if (rb != null)
+        if (body != null)
         {
-            rb.linearVelocity = transform.right * stats.speed;
+            body.linearVelocity = transform.right * stats.speed;
+            body.angularVelocity = 0f;
         }
+    }
 
-        Destroy(gameObject, stats.lifetime);
+    void Update()
+    {
+        if (flying && Time.time >= expiresAt)
+            Release();
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (!flying)
+            return;
+
         BossHealth boss = other.GetComponentInParent<BossHealth>();
 
         if (boss != null)
         {
             Vector2 contact = other.ClosestPoint(transform.position);
             boss.TakeDamage(stats.damage, new Vector3(contact.x, contact.y, transform.position.z));
-            Destroy(gameObject);
+            Release();
         }
+    }
+
+    private void Release()
+    {
+        flying = false;
+        returnToPool(this);
     }
 }

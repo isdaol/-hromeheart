@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
+using UnityEngine.Pool;
 
 public class Player2D : MonoBehaviour
 {
@@ -18,10 +19,13 @@ public class Player2D : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float landingDustHeight = 0.05f;
 
     private float nextShotTime;
+    private ObjectPool<Bullet> bullets;
+    private System.Action<Bullet> returnBullet;
 
     private Rigidbody2D rb;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
+    private SurvivalTimer survivalTimer;
 
     private bool onGround;
     private float nextLandingEffectTime;
@@ -34,6 +38,7 @@ public class Player2D : MonoBehaviour
     private bool jumpRequested;
     private bool fireRequested;
     private bool completingLevel;
+    private bool leavingLevel;
     private bool portalOpened;
     private bool exitedPortalAfterOpening;
 
@@ -49,6 +54,32 @@ public class Player2D : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        survivalTimer = FindAnyObjectByType<SurvivalTimer>();
+
+        if (bulletPrefab != null && bulletPrefab.TryGetComponent(out Bullet prototype))
+        {
+            bullets = new ObjectPool<Bullet>(
+                () => Instantiate(prototype),
+                actionOnRelease: bullet => bullet.gameObject.SetActive(false),
+                actionOnDestroy: bullet => Destroy(bullet.gameObject),
+                defaultCapacity: 16,
+                maxSize: 64);
+            returnBullet = ReturnBullet;
+        }
+    }
+
+    void OnDestroy()
+    {
+        bullets?.Dispose();
+        bullets = null;
+    }
+
+    private void ReturnBullet(Bullet bullet)
+    {
+        if (bullets != null)
+            bullets.Release(bullet);
+        else
+            Destroy(bullet.gameObject);
     }
 
     void Start()
@@ -128,9 +159,9 @@ public class Player2D : MonoBehaviour
 
     void Shoot()
     {
-        if (bulletPrefab == null)
+        if (bullets == null)
         {
-            Debug.LogWarning("Bullet Prefab is not assigned!");
+            Debug.LogWarning("Bullet Prefab is missing its Bullet component.");
             return;
         }
 
@@ -147,7 +178,7 @@ public class Player2D : MonoBehaviour
             ? Quaternion.Euler(0f, 0f, 180f)
             : Quaternion.identity;
 
-        Instantiate(bulletPrefab, spawnPosition, rotation);
+        bullets.Get().Launch(spawnPosition, rotation, returnBullet);
 
         GameSounds.PlayGameplayEffect(shootSound);
 
@@ -169,6 +200,9 @@ public class Player2D : MonoBehaviour
 
         if (other.CompareTag("Exit"))
         {
+            if (survivalTimer != null && survivalTimer.PortalWaitingForTimer)
+                return;
+
             if (coins >= coinsTotal)
             {
                 Debug.Log("All coins collected! Opening portal.");
@@ -234,6 +268,16 @@ public class Player2D : MonoBehaviour
     }
 
     public void ReturnToMainMenu()
+    {
+        if (leavingLevel)
+            return;
+        leavingLevel = true;
+
+        if (!ReleaseAds.TryShowBetweenLevels(LoadMainMenu))
+            LoadMainMenu();
+    }
+
+    private static void LoadMainMenu()
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("Main menu");

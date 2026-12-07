@@ -11,6 +11,8 @@ public class SurvivalTimer : MonoBehaviour
 
     private float timeLeft;
     private bool timeIsUp;
+    public bool PortalWaitingForTimer => isActiveAndEnabled && levelData != null &&
+        levelData.goalType == LevelGoalType.SurviveTimer && !timeIsUp;
 
     void Start()
     {
@@ -66,7 +68,7 @@ public class SurvivalTimer : MonoBehaviour
             return;
 
         int seconds = Mathf.CeilToInt(timeLeft);
-        timerText.text = "Time: " + seconds;
+        timerText.text = string.Format(GameLocalization.Get("timer"), seconds);
     }
 
     void OpenPortal()

@@ -13,4 +13,5 @@ public class SaveData
     public bool musicEnabled;
     public float musicVolume;
     public float sfxVolume = 1f;
+    public GameLanguage language = GameLanguage.English;
 }

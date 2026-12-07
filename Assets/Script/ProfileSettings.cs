@@ -13,6 +13,39 @@ public class ProfileSettings : MonoBehaviour
     public AudioSource bgSound;
     public Slider volumeSlider;
     public Slider sfxVolumeSlider;
+    [SerializeField] private GameObject adPrivacyButton;
+
+    public void SetLanguage(int value)
+    {
+        GameLocalization.SetLanguage((GameLanguage)value);
+    }
+
+    public void OpenPrivacyPolicy()
+    {
+        Application.OpenURL("https://chromeheart-privacy-policy.steepsnail64.chatgpt.site");
+    }
+
+    public void OpenAdPrivacy()
+    {
+        ReleaseAds.OpenPrivacyOptions();
+    }
+
+    private void OnEnable()
+    {
+        ReleaseAds.AvailabilityChanged += RefreshAdPrivacy;
+        RefreshAdPrivacy();
+    }
+
+    private void OnDisable()
+    {
+        ReleaseAds.AvailabilityChanged -= RefreshAdPrivacy;
+    }
+
+    private void RefreshAdPrivacy()
+    {
+        if (adPrivacyButton != null)
+            adPrivacyButton.SetActive(ReleaseAds.PrivacyOptionsRequired);
+    }
 
     public void SaveName(string value)
     {

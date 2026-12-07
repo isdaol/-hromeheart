@@ -10,6 +10,13 @@ public sealed class FpsCounter : MonoBehaviour
     private int frames;
     private int displayedFps;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void SetMobileFrameRate()
+    {
+        if (Application.isMobilePlatform)
+            Application.targetFrameRate = 60;
+    }
+
     private void OnEnable()
     {
         if (label == null)
