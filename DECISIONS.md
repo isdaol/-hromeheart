@@ -26,3 +26,10 @@
 - 2026-11-30 The landing dust first appeared too high. I based its position on the robot sprite so the puff starts near the feet.
 - 2026-11-30 I made the effects editable in the Unity Inspector and set camera shake and hit stop to trigger when a hit leaves the player with one heart.
 - 2026-12-03 I published the Juice Pass in commit [`456eb9d`](https://github.com/isdaol/-hromeheart/commit/456eb9dec908a484dba7371b55b02caa1b7f3fd9). It includes the five particle effects, the boss flash, post-processing, and the FPS counter.
+
+## Weeks 14–15 — Release Sprint
+
+- 2026-12-07 The release task requested Kazakh, Russian and English. The same UI sprites now use a shared text dictionary and a language stored in the existing save file.
+- 2026-12-07 Codex prepared Google sample ad integrations. The health bonus is linked to the earned-reward callback, and the interstitial cooldown is stored separately from level progress.
+- 2026-12-07 The player bullet now returns to an object pool on impact or timeout. The previous build provides the baseline for the Profiler comparison.
+- 2026-12-07 The developer supplied a public contact address for the privacy policy. Phone measurements and test recordings still need to be recorded and documented by the developer.

@@ -1,0 +1,22 @@
+{
+  "title": "Chromeheart",
+  "category": "Game / Action",
+  "privacy_policy": "https://chromeheart-privacy-policy.steepsnail64.chatgpt.site",
+  "listings": {
+    "en": {
+      "language": "English",
+      "short": "Jump, collect coins and battle a boss across four neon platforming levels.",
+      "full": "Guide a small chrome robot through four neon-lit 2D levels. Jump across platforms, collect coins and find your way to the portal. Dodge falling hazards in a timed survival stage, fire back in a boss fight and outrun the enemies guarding the final level.\n\nPlay with touch controls. Switch the interface between English, Russian and Kazakh in Settings. Your unlocked levels and preferences are saved on your device."
+    },
+    "ru": {
+      "language": "Русский",
+      "short": "Прыгай, собирай монеты и победи босса в четырёх неоновых уровнях.",
+      "full": "Проведи маленького хромированного робота через четыре неоновых уровня в 2D. Прыгай по платформам, собирай монеты и ищи путь к порталу. Уклоняйся от падающих препятствий на уровне с таймером, стреляй в ответ в бою с боссом и обходи врагов на финальном уровне.\n\nВ игре есть сенсорное управление. В настройках можно выбрать русский, казахский или английский язык. Открытые уровни и настройки сохраняются на устройстве."
+    },
+    "kk": {
+      "language": "Қазақша",
+      "short": "Төрт неонды деңгейден өт, тиын жинап, бастықты жең.",
+      "full": "Кішкентай хром роботты неонмен жарықтанған төрт 2D деңгейден өткіз. Платформалардан секіріп өт, тиын жина және порталға жол тап. Уақыт шектеулі деңгейде құлаған кедергілерден жалтар, бастықпен шайқаста жауап ретінде ат және соңғы деңгейде жауларды айналып өт.\n\nОйынды экрандағы джойстик пен батырмалар арқылы басқар. Баптаулардан қазақ, орыс немесе ағылшын тілін таңдауға болады. Ашылған деңгейлер мен баптаулар құрылғыда сақталады."
+    }
+  }
+}

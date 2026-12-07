@@ -1,0 +1,56 @@
+CHROMEHEART  /  RELEASE SPRINT 14–15
+Repository: https://github.com/isdaol/-hromeheart
+
+A  TEST ADS AND PRIVACY
+Privacy policy: https://chromeheart-privacy-policy.steepsnail64.chatgpt.site
+Android and iOS test units: fixed banner, interstitial and rewarded, using Google's platform-specific sample IDs.
+In a device recording: show the menu banner, then enter a level and show that the banner
+disappears. Take nonfatal damage and pause. Tap Video +1 Heart and show that the reward
+appears only after completing the ad. Repeat with an early close if possible. Finish
+the level and use Back to main menu to trigger the first eligible interstitial.
+Record an eligible transition within 180 seconds to show the cooldown.
+On an iPhone, install a build exported after the iOS ad changes. Use Xcode to resolve
+the Swift packages and run the app on the device with your existing signing team.
+The iPhone recording can show the same ad placements. Canvas still requires the
+Android AAB and APK.
+
+B  ANDROID BUILD AND PERFORMANCE
+Use the Android build you already have if it contains the features shown in your
+proof. Submit its signed AAB separately from its installable APK.
+
+If a new build is needed later, Unity 6000.6.0f1 needs Android Build Support, Android SDK and NDK Tools, and OpenJDK.
+Install Android API 36 if the installed SDK does not already contain it.
+Let Unity resolve Google Mobile Ads and the Android Gradle dependencies.
+In Android Publishing Settings, select your upload keystore from outside the repo
+and enter its passwords locally. In Unity use Chromeheart > Build signed Android AAB and APK.
+Output: Builds/Android/Chromeheart.aab and Builds/Android/Chromeheart.apk.
+Never upload the keystore or passwords. The assignment build uses test ads.
+Use a Development APK and attach the Unity Profiler for evidence. Compare the CPU
+Timeline / GC Alloc on the same phone and level while repeatedly firing over the
+same length of time. The git baseline for Instantiate/Destroy is 2cc86a5.
+Record 30+ FPS on two physical phones and note both models plus the measured FPS.
+
+C  STORE PAGE AND LANGUAGES
+Store/listing.json is the editable English, Russian and Kazakh listing.
+The artwork is 512 × 512 and 1024 × 500. The screenshots are genuine frames from older
+gameplay recordings for the listing draft. Capture the current release build in
+Kazakh, Russian and English for submission evidence.
+GameLocalization.cs contains the dictionary, LocalizedLabels.cs refreshes scene labels,
+ProfileSettings.cs changes languages and SaveManager.cs writes the selection to save.json.
+
+VIDEO OUTLINE  /  2–3 MINUTES  /  RECORD WITH YOUR OWN VOICE
+Use Chromeheart-Script-Map.png on the script map section of your video.
+0:00–0:25  “This is Chromeheart, a 2D mobile platformer. Here is my Android build.
+           I can switch between English, Russian and Kazakh. The choice is saved.”
+0:25–1:00  Show a level, the current FPS and the two device clips. Demonstrate the
+           banner, rewarded ad, and interstitial from the real test recordings.
+1:00–1:40  “ProfileSettings sends the language to GameLocalization.
+           LocalizedLabels updates the UI. SaveManager writes settings and progress.
+           ReleaseAds shows the banner in menus and the interstitial after a level,
+           with a three-minute cooldown. The reward callback heals one heart.”
+1:40–2:15  “Player2D gets a bullet from the Unity ObjectPool. Bullet returns to the
+           pool on a hit or timeout. Here are the before and after Profiler views.”
+2:15–2:30  Show the store draft and the privacy policy. Explain one decision you made.
+
+Attach the real AAB, APK, proof clips, Profiler captures, store draft, and voiced MP4
+to Canvas. Add the repository link in the submission comment.
