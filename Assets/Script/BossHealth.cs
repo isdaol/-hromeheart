@@ -55,13 +55,14 @@ public class BossHealth : MonoBehaviour
 
         if (currentHealth <= 0)
         {
-            LevelProgress.CompleteScene(
+            LevelProgress.Result result = LevelProgress.CompleteScene(
                 SceneManager.GetActiveScene().name
             );
 
             if (victoryOverlay != null)
             {
                 LastHeartFeedback.Cancel();
+                victoryOverlay.GetComponentInChildren<VictoryTimes>(true)?.SetResult(result);
                 victoryOverlay.SetActive(true);
                 GameParticles.PlayVictory(victoryOverlay);
                 Time.timeScale = 0f;

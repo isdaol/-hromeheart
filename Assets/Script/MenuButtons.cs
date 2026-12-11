@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -13,6 +14,7 @@ public class MenuButtons : MonoBehaviour
     [Header("Levels")]
     public LevelData[] levels;
     public Button[] levelButtons;
+    [SerializeField] private TMP_Text[] levelBestTimeLabels;
 
     [Header("Music")]
     public AudioSource bgSound;
@@ -44,6 +46,10 @@ public class MenuButtons : MonoBehaviour
         }
     }
 
+    private void OnEnable() => GameLocalization.LanguageChanged += RefreshLevelButtons;
+
+    private void OnDisable() => GameLocalization.LanguageChanged -= RefreshLevelButtons;
+
     void RefreshLevelButtons()
     {
         if (levelButtons == null)
@@ -56,6 +62,14 @@ public class MenuButtons : MonoBehaviour
                 levelButtons[i].interactable =
                     LevelProgress.IsUnlocked(i);
             }
+
+            if (levelBestTimeLabels == null || i >= levelBestTimeLabels.Length || levelBestTimeLabels[i] == null)
+                continue;
+
+            int bestTime = LevelProgress.GetBestTime(i);
+            string timeColor = bestTime > 0 ? "#8CE7FF" : "#B7A9CB";
+            string time = LevelProgress.FormatTime(bestTime);
+            levelBestTimeLabels[i].text = $"{GameLocalization.Get("best_time")}  <color={timeColor}><b>{time}</b></color>";
         }
     }
 

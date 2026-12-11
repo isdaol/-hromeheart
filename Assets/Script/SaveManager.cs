@@ -1,7 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
-using System.Collections.Generic;
 
 public class SaveManager : MonoBehaviour
 {
@@ -113,6 +113,7 @@ public class SaveManager : MonoBehaviour
             );
         }
     }
+    // Найти рекорд уровня. Возвращает null, если уровень ещё не пройден.
     public LevelRecord GetLevelRecord(string sceneName)
     {
         if (Data == null || Data.levelRecords == null)
@@ -123,7 +124,9 @@ public class SaveManager : MonoBehaviour
         );
     }
 
-    public void SaveLevelResult(string sceneName, int stars, float time)
+    // Записать звёзды уровня. Оставляет лучший результат.
+    // Файл записывает SaveNow() в конце LevelProgress.CompleteScene.
+    public void SaveLevelResult(string sceneName, int stars)
     {
         if (Data == null || string.IsNullOrEmpty(sceneName))
             return;
@@ -136,17 +139,13 @@ public class SaveManager : MonoBehaviour
             record = new LevelRecord
             {
                 sceneName = sceneName,
-                stars = stars,
-                bestTime = time
+                stars = stars
             };
             Data.levelRecords.Add(record);
             return;
         }
 
         record.stars = Mathf.Max(record.stars, stars);
-
-        if (record.bestTime <= 0f || time < record.bestTime)
-            record.bestTime = time;
     }
 
     public void ResetProgress()
@@ -157,6 +156,7 @@ public class SaveManager : MonoBehaviour
         Data.bestScore = 0;
         Data.unlockedLevelCount = 1;
         Data.levelRecords.Clear();
+        Data.levelBestTimes.Clear();
 
         SaveNow();
     }
@@ -222,6 +222,7 @@ public class SaveManager : MonoBehaviour
 
         Data.bestScore = Mathf.Max(0, Data.bestScore);
         Data.unlockedLevelCount = Mathf.Max(1, Data.unlockedLevelCount);
+        Data.levelBestTimes ??= new List<LevelTimeRecord>();
         Data.playerColor = Mathf.Clamp(Data.playerColor, 0, 2);
         Data.musicVolume = Mathf.Clamp01(Data.musicVolume);
         Data.sfxVolume = Mathf.Clamp01(Data.sfxVolume);
@@ -234,9 +235,6 @@ public class SaveManager : MonoBehaviour
         );
 
         foreach (LevelRecord record in Data.levelRecords)
-        {
             record.stars = Mathf.Clamp(record.stars, 0, 3);
-            record.bestTime = Mathf.Max(0f, record.bestTime);
-        }
     }
 }
