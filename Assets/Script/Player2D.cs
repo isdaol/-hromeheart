@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
@@ -26,11 +27,12 @@ public class Player2D : MonoBehaviour
     private Animator animator;
     private SpriteRenderer spriteRenderer;
     private SurvivalTimer survivalTimer;
+    private GameObject exitPortal;
 
     private bool onGround;
     private float nextLandingEffectTime;
     private int coins;
-    private int coinsTotal;
+    private readonly HashSet<GameObject> remainingCoins = new HashSet<GameObject>();
 
     public int CurrentScore => coins;
 
@@ -40,7 +42,6 @@ public class Player2D : MonoBehaviour
     private bool completingLevel;
     private bool leavingLevel;
     private bool portalOpened;
-    private bool exitedPortalAfterOpening;
 
     void Awake()
     {
@@ -54,7 +55,6 @@ public class Player2D : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-        survivalTimer = FindAnyObjectByType<SurvivalTimer>();
 
         if (bulletPrefab != null && bulletPrefab.TryGetComponent(out Bullet prototype))
         {
@@ -70,6 +70,9 @@ public class Player2D : MonoBehaviour
 
     void OnDestroy()
     {
+        if (survivalTimer != null)
+            survivalTimer.Expired -= TryOpenPortal;
+
         bullets?.Dispose();
         bullets = null;
     }
@@ -85,8 +88,18 @@ public class Player2D : MonoBehaviour
     void Start()
     {
         GameParticles.Prepare();
-        coinsTotal = GameObject.FindGameObjectsWithTag("Coin").Length;
-        Debug.Log("Coins in this level: " + coinsTotal);
+        remainingCoins.UnionWith(GameObject.FindGameObjectsWithTag("Coin"));
+        Debug.Log("Coins in this level: " + remainingCoins.Count);
+
+        exitPortal = GameObject.FindWithTag("Exit");
+        if (exitPortal == null)
+            return;
+
+        survivalTimer = FindAnyObjectByType<SurvivalTimer>();
+        if (survivalTimer != null)
+            survivalTimer.Expired += TryOpenPortal;
+
+        TryOpenPortal();
     }
 
     public void OnMove(InputValue value)
@@ -187,7 +200,10 @@ public class Player2D : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Coin"))
+        if (completingLevel)
+            return;
+
+        if (remainingCoins.Remove(other.gameObject))
         {
             GameSounds.PlayGameplayEffect(coinSound);
             GameParticles.PlayPickup(other.bounds.center);
@@ -195,49 +211,32 @@ public class Player2D : MonoBehaviour
             Destroy(other.gameObject);
             coins++;
 
-            Debug.Log("Coins: " + coins + " / " + coinsTotal);
+            Debug.Log($"Coins: {coins} / {coins + remainingCoins.Count}");
+            TryOpenPortal();
         }
-
-        if (other.CompareTag("Exit"))
+        else if (portalOpened && other.gameObject == exitPortal)
         {
-            if (survivalTimer != null && survivalTimer.PortalWaitingForTimer)
-                return;
-
-            if (coins >= coinsTotal)
-            {
-                Debug.Log("All coins collected! Opening portal.");
-
-                Animator portalAnimator =
-                    other.GetComponent<Animator>();
-
-                if (portalAnimator != null)
-                    portalAnimator.SetBool("IsOpen", true);
-
-                if (SceneManager.GetActiveScene().name == "Level4")
-                {
-                    ShowVictory();
-                    return;
-                }
-
-                portalOpened = true;
-
-                if (exitedPortalAfterOpening)
-                    ShowVictory();
-            }
-            else
-            {
-                Debug.Log(
-                    "Collect all coins first! " +
-                    coins + " / " + coinsTotal
-                );
-            }
+            ShowVictory();
         }
     }
 
-    void OnTriggerExit2D(Collider2D other)
+    private void TryOpenPortal()
     {
-        if (other.CompareTag("Exit") && portalOpened)
-            exitedPortalAfterOpening = true;
+        if (portalOpened || exitPortal == null)
+            return;
+
+        bool timerExpired = survivalTimer != null && survivalTimer.HasExpired;
+        if (remainingCoins.Count != 0 && !timerExpired)
+            return;
+
+        portalOpened = true;
+        if (exitPortal.TryGetComponent(out Animator portalAnimator))
+            portalAnimator.SetBool("IsOpen", true);
+
+        if (survivalTimer != null)
+            survivalTimer.ShowPortalOpened();
+
+        Debug.Log("Exit portal opened.");
     }
 
     void ShowVictory()
