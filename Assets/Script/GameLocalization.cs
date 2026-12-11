@@ -49,6 +49,7 @@ public static class GameLocalization
             ["victory"] = ("YOU WIN!", "ПОБЕДА!", "ЖЕҢІС!"),
             ["back_to_main_menu"] = ("Back to main menu", "В главное меню", "Басты мәзірге"),
             ["timer"] = ("Time: {0}", "Время: {0}", "Уақыт: {0}"),
+            ["enter_portal"] = ("Enter the portal", "Войди в портал", "Порталға кір"),
             ["help_guide"] = (EnglishGuide, RussianGuide, KazakhGuide)
         };
 
@@ -101,7 +102,7 @@ On mobile, use the on-screen joystick and buttons.
 Collect all the coins and enter the portal.
 
 <b>Level 2</b>
-Survive for 60 seconds, collect all the coins, and enter the portal.
+Collect all the coins or survive for 60 seconds, then enter the portal.
 
 <b>Level 3</b>
 Defeat the boss. Dodge its shots and fire back.
@@ -129,7 +130,7 @@ X — выстрел
 Собери все монеты и войди в портал.
 
 <b>Уровень 2</b>
-Продержись 60 секунд, собери все монеты и войди в портал.
+Собери все монеты или продержись 60 секунд, затем войди в портал.
 
 <b>Уровень 3</b>
 Победи босса. Уклоняйся от его выстрелов и стреляй в ответ.
@@ -157,7 +158,7 @@ X — ату
 Барлық тиынды жинап, порталға кір.
 
 <b>2-деңгей</b>
-60 секунд шыда, барлық тиынды жинап, порталға кір.
+Барлық тиынды жина немесе 60 секунд шыда, содан кейін порталға кір.
 
 <b>3-деңгей</b>
 Бастықты жең. Оның оқтарынан жалтарып, жауап ретінде ат.

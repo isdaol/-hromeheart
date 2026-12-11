@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using TMPro;
 
@@ -7,12 +8,10 @@ public class SurvivalTimer : MonoBehaviour
     public LevelData levelData;
 
     public TMP_Text timerText;
-    public Animator portalAnimator;
+    public event Action Expired;
 
     private float timeLeft;
-    private bool timeIsUp;
-    public bool PortalWaitingForTimer => isActiveAndEnabled && levelData != null &&
-        levelData.goalType == LevelGoalType.SurviveTimer && !timeIsUp;
+    public bool HasExpired { get; private set; }
 
     void Start()
     {
@@ -45,7 +44,7 @@ public class SurvivalTimer : MonoBehaviour
 
     void Update()
     {
-        if (timeIsUp)
+        if (HasExpired)
             return;
 
         timeLeft -= Time.deltaTime;
@@ -53,13 +52,21 @@ public class SurvivalTimer : MonoBehaviour
         if (timeLeft <= 0f)
         {
             timeLeft = 0f;
-            timeIsUp = true;
+            HasExpired = true;
             UpdateTimerText();
-            OpenPortal();
+            Debug.Log($"{levelData.survivalTime} seconds survived.");
+            Expired?.Invoke();
             return;
         }
 
         UpdateTimerText();
+    }
+
+    public void ShowPortalOpened()
+    {
+        enabled = false;
+        if (timerText != null)
+            timerText.text = GameLocalization.Get("enter_portal");
     }
 
     void UpdateTimerText()
@@ -69,16 +76,5 @@ public class SurvivalTimer : MonoBehaviour
 
         int seconds = Mathf.CeilToInt(timeLeft);
         timerText.text = string.Format(GameLocalization.Get("timer"), seconds);
-    }
-
-    void OpenPortal()
-    {
-        if (portalAnimator != null)
-            portalAnimator.SetBool("IsOpen", true);
-
-        Debug.Log(
-            levelData.survivalTime +
-            " seconds survived! Portal opened."
-        );
     }
 }
