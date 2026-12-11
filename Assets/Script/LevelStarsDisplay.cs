@@ -2,9 +2,9 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-
 public class LevelStarsDisplay : MonoBehaviour
 {
+    // Три звезды одного уровня
     [Serializable]
     public class LevelStars
     {
@@ -13,9 +13,11 @@ public class LevelStarsDisplay : MonoBehaviour
 
     [SerializeField] private LevelStars[] levels;
 
+
     [SerializeField] private Sprite fullStar;
     [SerializeField] private Sprite emptyStar;
 
+    [SerializeField] private Color emptyColor = new Color(1f, 1f, 1f, 0.45f);
 
     void OnEnable()
     {
@@ -45,8 +47,12 @@ public class LevelStarsDisplay : MonoBehaviour
             {
                 Image star = levels[i].stars[s];
 
-                if (star != null)
-                    star.sprite = s < earned ? fullStar : emptyStar;
+                if (star == null)
+                    continue;
+
+                bool isEarned = s < earned;
+                star.sprite = isEarned ? fullStar : emptyStar;
+                star.color = isEarned ? Color.white : emptyColor;
             }
         }
     }
