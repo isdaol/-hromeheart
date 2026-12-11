@@ -633,8 +633,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 498.43, y: -62.895}
-  m_SizeDelta: {x: 462.7, y: 125.7904}
+  m_AnchoredPosition: {x: 527.4335, y: -57.622}
+  m_SizeDelta: {x: 520.707, y: 136.337}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &62473980
 MonoBehaviour:
@@ -1681,7 +1681,7 @@ RectTransform:
   m_Father: {fileID: 708920916}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2236,7 +2236,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 70.117, y: -6.9}
+  m_AnchoredPosition: {x: 46, y: -8}
   m_SizeDelta: {x: 322.47, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &356770398
@@ -2513,8 +2513,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -472, y: 287.89}
-  m_SizeDelta: {x: 664.597, y: 199.649}
+  m_AnchoredPosition: {x: -463.47495, y: 287.89}
+  m_SizeDelta: {x: 758.4713, y: 199.649}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &400950495
 MonoBehaviour:
@@ -2969,8 +2969,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 238813587}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: -32, y: -0.0000076294}
   m_SizeDelta: {x: 118.321, y: 27.32}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -3748,8 +3748,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1546858974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: -32, y: -0.0000076294}
   m_SizeDelta: {x: 118.321, y: 27.32}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -4405,7 +4405,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &802422773
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5431,7 +5431,7 @@ RectTransform:
   m_Father: {fileID: 271031017}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -7814,7 +7814,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -163.90755, y: -18}
+  m_AnchoredPosition: {x: -200, y: -18}
   m_SizeDelta: {x: 148.4246, y: 71.1149}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1713364017
@@ -7881,7 +7881,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -8625,7 +8625,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 204, y: -67}
+  m_AnchoredPosition: {x: 245, y: -73}
   m_SizeDelta: {x: -63.448, y: -50.111}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1855823809
@@ -8974,7 +8974,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
   m_EffectColor: {r: 0.33, g: 0.81, b: 0.94, a: 1}
   m_EffectDistance: {x: 4, y: 4}
@@ -9849,8 +9849,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -548, y: -206}
-  m_SizeDelta: {x: 438, y: 98}
+  m_AnchoredPosition: {x: -573.488, y: -210.394}
+  m_SizeDelta: {x: 488.976, y: 106.789}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9910001402
 CanvasRenderer:
