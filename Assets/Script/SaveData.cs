@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 [Serializable]
 public class SaveData
@@ -6,6 +7,7 @@ public class SaveData
     public int version;
     public int bestScore;
     public int unlockedLevelCount;
+    public List<LevelTimeRecord> levelBestTimes = new List<LevelTimeRecord>();
 
     public string playerName;
     public int playerColor;
@@ -14,4 +16,11 @@ public class SaveData
     public float musicVolume;
     public float sfxVolume = 1f;
     public GameLanguage language = GameLanguage.English;
+}
+
+[Serializable]
+public class LevelTimeRecord
+{
+    public string sceneName;
+    public int centiseconds;
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
@@ -120,6 +121,7 @@ public class SaveManager : MonoBehaviour
 
         Data.bestScore = 0;
         Data.unlockedLevelCount = 1;
+        Data.levelBestTimes.Clear();
 
         SaveNow();
     }
@@ -185,6 +187,7 @@ public class SaveManager : MonoBehaviour
 
         Data.bestScore = Mathf.Max(0, Data.bestScore);
         Data.unlockedLevelCount = Mathf.Max(1, Data.unlockedLevelCount);
+        Data.levelBestTimes ??= new List<LevelTimeRecord>();
         Data.playerColor = Mathf.Clamp(Data.playerColor, 0, 2);
         Data.musicVolume = Mathf.Clamp01(Data.musicVolume);
         Data.sfxVolume = Mathf.Clamp01(Data.sfxVolume);
