@@ -220,7 +220,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.16, g: 0.23, b: 0.32, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -435,15 +435,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_Color: {r: 0.02, g: 0.03, b: 0.06, a: 0.8}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 0}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -517,7 +517,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "HOW TO PLAY\n\nJump over traps, dodge enemies, and collect coins. Beat each level to unlock the next one.\n\nCONTROLS\n\nA / D or \u2190 / \u2192 \u2014 Move left and right\nSpace \u2014 Jump\nX \u2014 Shoot\n\nOn mobile, use the on-screen joystick and buttons.\n\nLEVEL OBJECTIVES\n\nLevel 1\nCollect all the coins and enter the portal.\n\nLevel 2\nSurvive for 60 seconds, collect all the coins, and enter the portal.\n\nLevel 3\nDefeat the boss. Dodge its shots and fire back.\n\nLevel 4\nAvoid enemies and traps, collect all the coins, and reach the portal.\n\nOpen the pause menu to take a break, restart the level, or return to the main menu."
+  m_text: "<color=#8CE7FF><b>HOW TO PLAY</b></color>\n\nJump over traps, dodge enemies, and collect coins. Beat each level to unlock the next one.\n\n<color=#8CE7FF><b>CONTROLS</b></color>\n\nA / D or \u2190 / \u2192 \u2014 Move left and right\nSpace \u2014 Jump\nX \u2014 Shoot\n\nOn mobile, use the on-screen joystick and buttons.\n\n<color=#8CE7FF><b>LEVEL OBJECTIVES</b></color>\n\nLevel 1\nCollect all the coins and enter the portal.\n\nLevel 2\nSurvive for 60 seconds, collect all the coins, and enter the portal.\n\nLevel 3\nDefeat the boss. Dodge its shots and fire back.\n\nLevel 4\nAvoid enemies and traps, collect all the coins, and reach the portal.\n\nOpen the pause menu to take a break, restart the level, or return to the main menu."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8312,7 +8312,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.55, g: 0.91, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8866,6 +8866,7 @@ GameObject:
   - component: {fileID: 1910343904}
   - component: {fileID: 1910343903}
   - component: {fileID: 1910343902}
+  - component: {fileID: 1910343905}
   m_Layer: 5
   m_Name: Scroll View
   m_TagString: Untagged
@@ -8938,15 +8939,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 0.063, g: 0.098, b: 0.18, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 0}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -8963,6 +8964,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1910343900}
   m_CullTransparentMesh: 1
+--- !u!114 &1910343905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1910343900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.33, g: 0.81, b: 0.94, a: 1}
+  m_EffectDistance: {x: 4, y: 4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1994905652
 GameObject:
   m_ObjectHideFlags: 0

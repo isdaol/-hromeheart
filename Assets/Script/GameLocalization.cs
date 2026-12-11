@@ -83,11 +83,11 @@ public static class GameLocalization
         LanguageChanged?.Invoke();
     }
 
-    private const string EnglishGuide = @"<b>HOW TO PLAY</b>
+    private const string EnglishGuide = @"<color=#8CE7FF><b>HOW TO PLAY</b></color>
 
 Jump over traps, dodge enemies, and collect coins. Beat each level to unlock the next one.
 
-<b>CONTROLS</b>
+<color=#8CE7FF><b>CONTROLS</b></color>
 
 A / D or ← / → — Move left and right
 Space — Jump
@@ -95,7 +95,7 @@ X — Shoot
 
 On mobile, use the on-screen joystick and buttons.
 
-<b>LEVEL OBJECTIVES</b>
+<color=#8CE7FF><b>LEVEL OBJECTIVES</b></color>
 
 <b>Level 1</b>
 Collect all the coins and enter the portal.
@@ -111,11 +111,11 @@ Avoid enemies and traps, collect all the coins, and reach the portal.
 
 Open the pause menu to take a break, restart the level, or return to the main menu.";
 
-    private const string RussianGuide = @"<b>КАК ИГРАТЬ</b>
+    private const string RussianGuide = @"<color=#8CE7FF><b>КАК ИГРАТЬ</b></color>
 
 Перепрыгивай через ловушки, уклоняйся от врагов и собирай монеты. Каждый пройденный уровень открывает следующий.
 
-<b>УПРАВЛЕНИЕ</b>
+<color=#8CE7FF><b>УПРАВЛЕНИЕ</b></color>
 
 A / D или ← / → — движение влево и вправо
 Пробел — прыжок
@@ -123,7 +123,7 @@ X — выстрел
 
 На телефоне используй джойстик и кнопки на экране.
 
-<b>ЦЕЛИ УРОВНЕЙ</b>
+<color=#8CE7FF><b>ЦЕЛИ УРОВНЕЙ</b></color>
 
 <b>Уровень 1</b>
 Собери все монеты и войди в портал.
@@ -139,11 +139,11 @@ X — выстрел
 
 В меню паузы можно передохнуть, начать уровень заново или вернуться в главное меню.";
 
-    private const string KazakhGuide = @"<b>ҚАЛАЙ ОЙНАУ КЕРЕК</b>
+    private const string KazakhGuide = @"<color=#8CE7FF><b>ҚАЛАЙ ОЙНАУ КЕРЕК</b></color>
 
 Тұзақтардан секіріп өт, жаулардан жалтарып, тиын жина. Келесі деңгейді ашу үшін осы деңгейді аяқта.
 
-<b>БАСҚАРУ</b>
+<color=#8CE7FF><b>БАСҚАРУ</b></color>
 
 A / D немесе ← / → — солға және оңға жүру
 Бос орын пернесі — секіру
@@ -151,7 +151,7 @@ X — ату
 
 Телефонда экрандағы джойстик пен батырмаларды пайдалан.
 
-<b>ДЕҢГЕЙ МАҚСАТТАРЫ</b>
+<color=#8CE7FF><b>ДЕҢГЕЙ МАҚСАТТАРЫ</b></color>
 
 <b>1-деңгей</b>
 Барлық тиынды жинап, порталға кір.
