@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class SaveManager : MonoBehaviour
 {
@@ -112,6 +113,41 @@ public class SaveManager : MonoBehaviour
             );
         }
     }
+    public LevelRecord GetLevelRecord(string sceneName)
+    {
+        if (Data == null || Data.levelRecords == null)
+            return null;
+
+        return Data.levelRecords.Find(
+            record => record.sceneName == sceneName
+        );
+    }
+
+    public void SaveLevelResult(string sceneName, int stars, float time)
+    {
+        if (Data == null || string.IsNullOrEmpty(sceneName))
+            return;
+
+        stars = Mathf.Clamp(stars, 0, 3);
+        LevelRecord record = GetLevelRecord(sceneName);
+
+        if (record == null)
+        {
+            record = new LevelRecord
+            {
+                sceneName = sceneName,
+                stars = stars,
+                bestTime = time
+            };
+            Data.levelRecords.Add(record);
+            return;
+        }
+
+        record.stars = Mathf.Max(record.stars, stars);
+
+        if (record.bestTime <= 0f || time < record.bestTime)
+            record.bestTime = time;
+    }
 
     public void ResetProgress()
     {
@@ -120,6 +156,7 @@ public class SaveManager : MonoBehaviour
 
         Data.bestScore = 0;
         Data.unlockedLevelCount = 1;
+        Data.levelRecords.Clear();
 
         SaveNow();
     }
@@ -188,5 +225,18 @@ public class SaveManager : MonoBehaviour
         Data.playerColor = Mathf.Clamp(Data.playerColor, 0, 2);
         Data.musicVolume = Mathf.Clamp01(Data.musicVolume);
         Data.sfxVolume = Mathf.Clamp01(Data.sfxVolume);
+
+        if (Data.levelRecords == null)
+            Data.levelRecords = new List<LevelRecord>();
+
+        Data.levelRecords.RemoveAll(
+            record => record == null || string.IsNullOrEmpty(record.sceneName)
+        );
+
+        foreach (LevelRecord record in Data.levelRecords)
+        {
+            record.stars = Mathf.Clamp(record.stars, 0, 3);
+            record.bestTime = Mathf.Max(0f, record.bestTime);
+        }
     }
 }
