@@ -103,6 +103,35 @@ public static class LevelProgress
             );
         }
 
+        // Рекорд уровня: звёзды по оставшимся сердцам
+        // и время с начала уровня (без пауз)
+        int stars = CalculateStars();
+        float time = Time.timeSinceLevelLoad;
+        saveManager.SaveLevelResult(sceneName, stars, time);
+
         saveManager.SaveNow();
+    }
+
+    static int CalculateStars()
+    {
+        Health health = UnityEngine.Object.FindAnyObjectByType<Health>();
+
+        if (health == null ||
+            health.heartImages == null ||
+            health.heartImages.Length == 0)
+        {
+            return 1;
+        }
+
+        int maxHearts = health.heartImages.Length;
+        int lostHearts = maxHearts - health.CurrentHealth;
+
+        if (lostHearts <= 0)
+            return 3;
+
+        if (lostHearts == 1)
+            return 2;
+
+        return 1;
     }
 }
