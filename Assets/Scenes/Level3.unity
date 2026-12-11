@@ -1559,6 +1559,7 @@ GameObject:
   - component: {fileID: 805441585}
   - component: {fileID: 805441584}
   - component: {fileID: 805441587}
+  - component: {fileID: 805441588}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Untagged
@@ -2472,6 +2473,23 @@ MonoBehaviour:
   projectilePrefab: {fileID: 2957811545808727615, guid: 57a0426c7365642b39971dafc9d0b4ee, type: 3}
   player: {fileID: 1661964324}
   firePoint: {fileID: 0}
+--- !u!114 &805441588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 805441581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ddef1174be0543ccab1650279aa4898, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossPhase2
+  levelData: {fileID: 11400000, guid: 0ea90dd4203424fa2a7d5dc0eb1532bc, type: 2}
+  health: {fileID: 0}
+  shooter: {fileID: 0}
+  bodyRenderer: {fileID: 0}
+  phase2Tint: {r: 1, g: 0.55, b: 0.55, a: 1}
 --- !u!1 &832806111
 GameObject:
   m_ObjectHideFlags: 0
@@ -4361,6 +4379,7 @@ GameObject:
   - component: {fileID: 1661964327}
   - component: {fileID: 1661964328}
   - component: {fileID: 1661964329}
+  - component: {fileID: 1661964330}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -4703,6 +4722,19 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &1661964330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1661964320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9ec59dfeb5414d40997fc0626e0c838, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoubleJump
+  levelData: {fileID: 11400000, guid: 0ea90dd4203424fa2a7d5dc0eb1532bc, type: 2}
 --- !u!1 &1790589234
 GameObject:
   m_ObjectHideFlags: 0
@@ -5334,37 +5366,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1001 &2400098526505704010
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications: []
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: d570ea8799494665893ecbb80446dad2, type: 3}
---- !u!1001 &2750441400161050810
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 9910000402}
-    m_Modifications: []
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 63ad9754b23b429ca36eb632ed77afa9, type: 3}
---- !u!224 &2750441400161050811 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 2750441400161050802, guid: 63ad9754b23b429ca36eb632ed77afa9, type: 3}
-  m_PrefabInstance: {fileID: 2750441400161050810}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &9910001000
 GameObject:
   m_ObjectHideFlags: 0
@@ -5420,7 +5421,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5512,7 +5513,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6884cfd348aa4c399fe0ae97fb70d1d8, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedLabels
   labels:
   - label: {fileID: 478361173}
@@ -5586,7 +5587,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5616,7 +5617,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
     m_Mode: 3
@@ -5659,7 +5660,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!1 &9910001405
@@ -5717,7 +5718,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5727,7 +5728,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: VIDEO · +1 HEART
+  m_text: "VIDEO \xB7 +1 HEART"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5799,6 +5800,37 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1001 &2400098526505704010
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d570ea8799494665893ecbb80446dad2, type: 3}
+--- !u!1001 &2750441400161050810
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 9910000402}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 63ad9754b23b429ca36eb632ed77afa9, type: 3}
+--- !u!224 &2750441400161050811 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 2750441400161050802, guid: 63ad9754b23b429ca36eb632ed77afa9, type: 3}
+  m_PrefabInstance: {fileID: 2750441400161050810}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
