@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-
 [Serializable]
 public class SaveData
 {
@@ -16,6 +15,7 @@ public class SaveData
     public float musicVolume;
     public float sfxVolume = 1f;
     public GameLanguage language = GameLanguage.English;
+    public List<LevelRecord> levelRecords = new List<LevelRecord>();
 }
 
 [Serializable]

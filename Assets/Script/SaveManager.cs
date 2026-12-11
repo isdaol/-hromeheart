@@ -11,6 +11,7 @@ public class SaveManager : MonoBehaviour
 
     public SaveData Data { get; private set; }
 
+
     public string SaveFilePath
     {
         get
@@ -20,6 +21,16 @@ public class SaveManager : MonoBehaviour
                 "save.json"
             );
         }
+    }
+
+    private string TempFilePath
+    {
+        get { return SaveFilePath + ".tmp"; }
+    }
+
+    private string BackupFilePath
+    {
+        get { return Path.ChangeExtension(SaveFilePath, ".bak"); }
     }
 
     void Awake()
@@ -49,43 +60,75 @@ public class SaveManager : MonoBehaviour
 
     public void LoadSave()
     {
-        if (!File.Exists(SaveFilePath))
+        // 1. Основной файл
+        if (TryReadSave(SaveFilePath, out SaveData loadedData))
+        {
+            Data = loadedData;
+            NormalizeData();
+            return;
+        }
+
+        if (TryReadSave(BackupFilePath, out SaveData backupData))
+        {
+            Debug.LogWarning(
+                "Main save file is missing or broken. " +
+                "Progress restored from backup."
+            );
+
+            Data = backupData;
+            NormalizeData();
+            SaveNow();
+            return;
+        }
+
+        if (!File.Exists(SaveFilePath) && !File.Exists(BackupFilePath))
         {
             Data = CreateDataFromOldPlayerPrefs();
             SaveNow();
             return;
         }
 
+
+        Debug.LogWarning(
+            "Save file and backup are broken. Loading default data."
+        );
+
+        Data = CreateDefaultData();
+        SaveNow();
+    }
+
+    bool TryReadSave(string path, out SaveData data)
+    {
+        data = null;
+
+        if (!File.Exists(path))
+            return false;
+
         try
         {
-            string json = File.ReadAllText(SaveFilePath);
+            string json = File.ReadAllText(path);
             SaveData loadedData = new SaveData();
             JsonUtility.FromJsonOverwrite(json, loadedData);
 
             if (loadedData.version != CurrentVersion)
             {
                 Debug.LogWarning(
-                    "Save file is empty or has an unsupported version. " +
-                    "Loading default data."
+                    "Save file is empty or has an unsupported version: " +
+                    path
                 );
-
-                Data = CreateDefaultData();
-                SaveNow();
-                return;
+                return false;
             }
 
-            Data = loadedData;
-            NormalizeData();
+            data = loadedData;
+            return true;
         }
         catch (Exception exception)
         {
             Debug.LogWarning(
-                "Could not read save file. Loading default data. " +
+                "Could not read save file " + path + ": " +
                 exception.Message
             );
-
-            Data = CreateDefaultData();
-            SaveNow();
+            return false;
         }
     }
 
@@ -102,7 +145,18 @@ public class SaveManager : MonoBehaviour
                 Directory.CreateDirectory(directory);
 
             string json = JsonUtility.ToJson(Data, true);
-            File.WriteAllText(SaveFilePath, json);
+
+            
+            File.WriteAllText(TempFilePath, json);
+
+           
+            if (File.Exists(SaveFilePath))
+            {
+                File.Copy(SaveFilePath, BackupFilePath, true);
+                File.Delete(SaveFilePath);
+            }
+
+            File.Move(TempFilePath, SaveFilePath);
 
             Debug.Log("Save written to: " + SaveFilePath);
         }
@@ -114,6 +168,39 @@ public class SaveManager : MonoBehaviour
         }
     }
 
+    public LevelRecord GetLevelRecord(string sceneName)
+    {
+        if (Data == null || Data.levelRecords == null)
+            return null;
+
+        return Data.levelRecords.Find(
+            record => record.sceneName == sceneName
+        );
+    }
+
+
+    public void SaveLevelResult(string sceneName, int stars)
+    {
+        if (Data == null || string.IsNullOrEmpty(sceneName))
+            return;
+
+        stars = Mathf.Clamp(stars, 0, 3);
+        LevelRecord record = GetLevelRecord(sceneName);
+
+        if (record == null)
+        {
+            record = new LevelRecord
+            {
+                sceneName = sceneName,
+                stars = stars
+            };
+            Data.levelRecords.Add(record);
+            return;
+        }
+
+        record.stars = Mathf.Max(record.stars, stars);
+    }
+
     public void ResetProgress()
     {
         if (Data == null)
@@ -121,6 +208,7 @@ public class SaveManager : MonoBehaviour
 
         Data.bestScore = 0;
         Data.unlockedLevelCount = 1;
+        Data.levelRecords.Clear();
         Data.levelBestTimes.Clear();
 
         SaveNow();
@@ -191,5 +279,15 @@ public class SaveManager : MonoBehaviour
         Data.playerColor = Mathf.Clamp(Data.playerColor, 0, 2);
         Data.musicVolume = Mathf.Clamp01(Data.musicVolume);
         Data.sfxVolume = Mathf.Clamp01(Data.sfxVolume);
+
+        if (Data.levelRecords == null)
+            Data.levelRecords = new List<LevelRecord>();
+
+        Data.levelRecords.RemoveAll(
+            record => record == null || string.IsNullOrEmpty(record.sceneName)
+        );
+
+        foreach (LevelRecord record in Data.levelRecords)
+            record.stars = Mathf.Clamp(record.stars, 0, 3);
     }
 }

@@ -137,6 +137,10 @@ public static class LevelProgress
             );
         }
 
+        // Звёзды уровня: считаем по оставшимся сердцам
+        int stars = CalculateStars();
+        saveManager.SaveLevelResult(sceneName, stars);
+
         LevelTimeRecord record = FindTimeRecord(saveManager.Data, sceneName);
         int bestTime = record?.centiseconds ?? 0;
         bool isNewRecord = time > 0 && (bestTime <= 0 || time < bestTime);
@@ -158,5 +162,30 @@ public static class LevelProgress
     private static LevelTimeRecord FindTimeRecord(SaveData data, string sceneName)
     {
         return data?.levelBestTimes?.Find(record => record != null && record.sceneName == sceneName);
+    }
+
+    // 3 звезды — ни одного потерянного сердца,
+    // 2 — потеряно одно, 1 — уровень просто пройден.
+    static int CalculateStars()
+    {
+        Health health = UnityEngine.Object.FindAnyObjectByType<Health>();
+
+        if (health == null ||
+            health.heartImages == null ||
+            health.heartImages.Length == 0)
+        {
+            return 1;
+        }
+
+        int maxHearts = health.heartImages.Length;
+        int lostHearts = maxHearts - health.CurrentHealth;
+
+        if (lostHearts <= 0)
+            return 3;
+
+        if (lostHearts == 1)
+            return 2;
+
+        return 1;
     }
 }
