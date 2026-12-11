@@ -19,6 +19,11 @@ public class BossHealth : MonoBehaviour
     private int currentHealth;
     private MaterialPropertyBlock hitFlashProperties;
 
+    public float HealthPercent =>
+        stats == null || stats.maxHealth <= 0
+            ? 1f
+            : (float)currentHealth / stats.maxHealth;
+
     void Start()
     {
         if (stats == null)
