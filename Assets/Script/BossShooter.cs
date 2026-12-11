@@ -13,6 +13,8 @@ public class BossShooter : MonoBehaviour
     private float timer;
     private bool warningPlayed;
 
+    public float FireRateMultiplier { get; set; } = 1f;
+
     void Start()
     {
         if (stats == null)
@@ -29,8 +31,10 @@ public class BossShooter : MonoBehaviour
 
         timer += Time.deltaTime;
 
-        float windUpTime = Mathf.Min(0.6f, stats.fireInterval / 2f);
-        float warningStart = stats.fireInterval - windUpTime;
+        float fireInterval = stats.fireInterval / Mathf.Max(1f, FireRateMultiplier);
+
+        float windUpTime = Mathf.Min(0.6f, fireInterval / 2f);
+        float warningStart = fireInterval - windUpTime;
         if (!warningPlayed && timer >= warningStart)
         {
             timer = warningStart;
@@ -39,7 +43,7 @@ public class BossShooter : MonoBehaviour
             return;
         }
 
-        if (timer >= stats.fireInterval)
+        if (timer >= fireInterval)
         {
             Shoot();
             timer = 0f;
