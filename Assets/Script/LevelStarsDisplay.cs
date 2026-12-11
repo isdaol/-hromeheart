@@ -1,15 +1,18 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+
 public class LevelStarsDisplay : MonoBehaviour
 {
-    // Три звезды одного уровня
+
     [Serializable]
     public class LevelStars
     {
         public Image[] stars = new Image[3];
     }
+
 
     [SerializeField] private LevelStars[] levels;
 
@@ -18,6 +21,8 @@ public class LevelStarsDisplay : MonoBehaviour
     [SerializeField] private Sprite emptyStar;
 
     [SerializeField] private Color emptyColor = new Color(1f, 1f, 1f, 0.45f);
+
+    [SerializeField] private TMP_Text totalStarsLabel;
 
     void OnEnable()
     {
@@ -30,6 +35,8 @@ public class LevelStarsDisplay : MonoBehaviour
             return;
 
         SaveManager saveManager = SaveManager.Instance;
+        int totalEarned = 0;
+        int totalPossible = 0;
 
         for (int i = 0; i < levels.Length; i++)
         {
@@ -43,6 +50,9 @@ public class LevelStarsDisplay : MonoBehaviour
 
             int earned = record != null ? record.stars : 0;
 
+            totalEarned += Mathf.Min(earned, levels[i].stars.Length);
+            totalPossible += levels[i].stars.Length;
+
             for (int s = 0; s < levels[i].stars.Length; s++)
             {
                 Image star = levels[i].stars[s];
@@ -55,5 +65,8 @@ public class LevelStarsDisplay : MonoBehaviour
                 star.color = isEarned ? Color.white : emptyColor;
             }
         }
+
+        if (totalStarsLabel != null)
+            totalStarsLabel.text = totalEarned + " / " + totalPossible;
     }
 }
