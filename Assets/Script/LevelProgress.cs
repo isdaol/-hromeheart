@@ -3,6 +3,20 @@ using UnityEngine;
 
 public static class LevelProgress
 {
+    public readonly struct Result
+    {
+        public int Time { get; }
+        public int BestTime { get; }
+        public bool IsNewRecord { get; }
+
+        public Result(int time, int bestTime = 0, bool isNewRecord = false)
+        {
+            Time = time;
+            BestTime = bestTime;
+            IsNewRecord = isNewRecord;
+        }
+    }
+
     private static LevelData[] levels;
 
     public static void Configure(LevelData[] levelData)
@@ -61,17 +75,40 @@ public static class LevelProgress
         return levelIndex < saveManager.Data.unlockedLevelCount;
     }
 
-    public static void CompleteScene(string sceneName)
+    public static int GetBestTime(int levelIndex)
     {
+        string sceneName = GetSceneName(levelIndex);
+        if (string.IsNullOrEmpty(sceneName))
+            return 0;
+
+        return FindTimeRecord(SaveManager.Instance?.Data, sceneName)?.centiseconds ?? 0;
+    }
+
+    public static string FormatTime(int centiseconds)
+    {
+        if (centiseconds <= 0)
+            return "—";
+
+        int minutes = centiseconds / 6000;
+        int seconds = centiseconds / 100 % 60;
+        int fraction = centiseconds % 100;
+        return $"{minutes:00}:{seconds:00}.{fraction:00}";
+    }
+
+    public static Result CompleteScene(string sceneName)
+    {
+        Player2D player = UnityEngine.Object.FindAnyObjectByType<Player2D>();
+        int time = player != null ? player.ElapsedCentiseconds : 0;
+
         if (levels == null || string.IsNullOrEmpty(sceneName))
-            return;
+            return new Result(time);
 
         SaveManager saveManager = SaveManager.Instance;
 
         if (saveManager == null || saveManager.Data == null)
         {
             Debug.LogError("SaveManager is not available.");
-            return;
+            return new Result(time);
         }
 
         int completedIndex = Array.FindIndex(
@@ -80,7 +117,7 @@ public static class LevelProgress
         );
 
         if (completedIndex < 0)
-            return;
+            return new Result(time);
 
         int nextUnlockedCount = Mathf.Min(
             completedIndex + 2,
@@ -92,9 +129,6 @@ public static class LevelProgress
             saveManager.Data.unlockedLevelCount = nextUnlockedCount;
         }
 
-        Player2D player =
-            UnityEngine.Object.FindAnyObjectByType<Player2D>();
-
         if (player != null)
         {
             saveManager.Data.bestScore = Mathf.Max(
@@ -103,6 +137,26 @@ public static class LevelProgress
             );
         }
 
+        LevelTimeRecord record = FindTimeRecord(saveManager.Data, sceneName);
+        int bestTime = record?.centiseconds ?? 0;
+        bool isNewRecord = time > 0 && (bestTime <= 0 || time < bestTime);
+        if (isNewRecord)
+        {
+            if (record == null)
+            {
+                record = new LevelTimeRecord { sceneName = sceneName };
+                saveManager.Data.levelBestTimes.Add(record);
+            }
+
+            bestTime = record.centiseconds = time;
+        }
+
         saveManager.SaveNow();
+        return new Result(time, bestTime, isNewRecord);
+    }
+
+    private static LevelTimeRecord FindTimeRecord(SaveData data, string sceneName)
+    {
+        return data?.levelBestTimes?.Find(record => record != null && record.sceneName == sceneName);
     }
 }

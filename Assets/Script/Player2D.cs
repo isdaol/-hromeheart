@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -31,10 +32,13 @@ public class Player2D : MonoBehaviour
 
     private bool onGround;
     private float nextLandingEffectTime;
+    private double levelStartedAt;
     private int coins;
     private readonly HashSet<GameObject> remainingCoins = new HashSet<GameObject>();
 
     public int CurrentScore => coins;
+    public int ElapsedCentiseconds => (int)Math.Clamp(
+        Math.Round((Time.timeAsDouble - levelStartedAt) * 100), 1, int.MaxValue);
 
     private Vector2 moveInput;
     private bool jumpRequested;
@@ -87,6 +91,7 @@ public class Player2D : MonoBehaviour
 
     void Start()
     {
+        levelStartedAt = Time.timeAsDouble;
         GameParticles.Prepare();
         remainingCoins.UnionWith(GameObject.FindGameObjectsWithTag("Coin"));
         Debug.Log("Coins in this level: " + remainingCoins.Count);
@@ -246,7 +251,7 @@ public class Player2D : MonoBehaviour
 
         completingLevel = true;
 
-        LevelProgress.CompleteScene(
+        LevelProgress.Result result = LevelProgress.CompleteScene(
             SceneManager.GetActiveScene().name
         );
 
@@ -261,6 +266,7 @@ public class Player2D : MonoBehaviour
 
         LastHeartFeedback.Cancel();
         Time.timeScale = 0f;
+        victoryOverlay.GetComponentInChildren<VictoryTimes>(true)?.SetResult(result);
         victoryOverlay.SetActive(true);
         GameParticles.PlayVictory(victoryOverlay);
         GameSounds.PlayVictory();
