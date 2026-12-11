@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   displayName: Level 3
   sceneName: Level3
-  useSurvivalTimer: 0
+  goalType: 0
   survivalTime: 0
   useSpawner: 1
   hazards:
@@ -26,3 +26,7 @@ MonoBehaviour:
   - {x: 0.2, y: 1}
   - {x: 0.5, y: 1}
   - {x: 0.8, y: 1}
+  extraAirJumps: 1
+  airJumpForce: 8
+  bossPhase2HealthPercent: 0.5
+  bossPhase2FireRateMultiplier: 1.5

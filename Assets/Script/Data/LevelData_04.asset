@@ -14,5 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   displayName: Level 4
   sceneName: Level4
-  useSurvivalTimer: 0
+  goalType: 0
   survivalTime: 0
+  useSpawner: 0
+  hazards: []
+  spawnInterval: 0
+  sidePadding: 0
+  topOffset: 0
+  normalizedSpawnPoints: []
+  extraAirJumps: 1
+  airJumpForce: 8
+  bossPhase2HealthPercent: 0.5
+  bossPhase2FireRateMultiplier: 1.5
