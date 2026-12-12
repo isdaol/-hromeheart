@@ -1004,6 +1004,7 @@ GameObject:
   - component: {fileID: 140293037}
   - component: {fileID: 900000100}
   - component: {fileID: 900000101}
+  - component: {fileID: 900000201}
   m_Layer: 7
   m_Name: Shooter
   m_TagString: Untagged
@@ -2296,6 +2297,7 @@ GameObject:
   - component: {fileID: 366256836}
   - component: {fileID: 366256835}
   - component: {fileID: 900000102}
+  - component: {fileID: 900000200}
   m_Layer: 7
   m_Name: Patroller
   m_TagString: Untagged
@@ -4204,6 +4206,7 @@ GameObject:
   - component: {fileID: 720851960}
   - component: {fileID: 720851959}
   - component: {fileID: 900000103}
+  - component: {fileID: 900000202}
   m_Layer: 7
   m_Name: Charger
   m_TagString: Untagged
@@ -11180,3 +11183,48 @@ MonoBehaviour:
   flashDuration: 2
   flashColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   flashInterval: 0.1
+--- !u!114 &900000200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 366256831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3939646e6d114eac883790c4481301aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyContactDamage
+  damage: 1
+  knockback: {x: 6, y: 5}
+  knockbackControlLock: 0.25
+--- !u!114 &900000201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 140293033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3939646e6d114eac883790c4481301aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyContactDamage
+  damage: 1
+  knockback: {x: 6, y: 5}
+  knockbackControlLock: 0.25
+--- !u!114 &900000202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 720851955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3939646e6d114eac883790c4481301aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyContactDamage
+  damage: 1
+  knockback: {x: 6, y: 5}
+  knockbackControlLock: 0.25
