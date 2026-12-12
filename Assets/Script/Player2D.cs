@@ -46,6 +46,7 @@ public class Player2D : MonoBehaviour
     private bool completingLevel;
     private bool leavingLevel;
     private bool portalOpened;
+    private float horizontalLockUntil;
 
     void Awake()
     {
@@ -59,6 +60,10 @@ public class Player2D : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+
+        // Прыжок от стены — отдельный компонент, добавляется автоматически
+        if (GetComponent<WallJump>() == null)
+            gameObject.AddComponent<WallJump>();
 
         if (bulletPrefab != null && bulletPrefab.TryGetComponent(out Bullet prototype))
         {
@@ -122,6 +127,12 @@ public class Player2D : MonoBehaviour
         fireRequested = true;
     }
 
+    // WallJump на короткое время отключает управление по X
+    public void LockHorizontalControl(float seconds)
+    {
+        horizontalLockUntil = Time.time + seconds;
+    }
+
     void Update()
     {
         if (completingLevel || Time.timeScale == 0f)
@@ -167,10 +178,14 @@ public class Player2D : MonoBehaviour
 
         float x = moveInput.x;
 
-        rb.linearVelocity = new Vector2(
-            x * stats.speed,
-            rb.linearVelocity.y
-        );
+        // После прыжка от стены даём отталкиванию сработать
+        if (Time.time >= horizontalLockUntil)
+        {
+            rb.linearVelocity = new Vector2(
+                x * stats.speed,
+                rb.linearVelocity.y
+            );
+        }
 
         animator.SetFloat("Speed", Mathf.Abs(x));
     }

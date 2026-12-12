@@ -8,6 +8,7 @@ public class DoubleJump : MonoBehaviour
 
     private Rigidbody2D rb;
     private Animator animator;
+    private WallJump wallJump;
 
     private int groundContacts;   
     private int airJumpsLeft;     
@@ -17,6 +18,7 @@ public class DoubleJump : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        wallJump = GetComponent<WallJump>();
 
         if (levelData == null)
         {
@@ -39,6 +41,16 @@ public class DoubleJump : MonoBehaviour
         }
 
         bool inAir = groundContacts == 0;
+
+        // У стены прыжок делает WallJump, двойной прыжок не тратим
+        if (wallJump == null)
+            wallJump = GetComponent<WallJump>();
+
+        if (jumpRequested && wallJump != null && wallJump.CanWallJump)
+        {
+            jumpRequested = false;
+            return;
+        }
 
         if (jumpRequested && inAir && airJumpsLeft > 0)
         {
