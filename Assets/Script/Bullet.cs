@@ -49,12 +49,24 @@ public class Bullet : MonoBehaviour
         if (!flying)
             return;
 
+        Vector2 contact = other.ClosestPoint(transform.position);
+        Vector3 hitPoint = new Vector3(contact.x, contact.y, transform.position.z);
+
         BossHealth boss = other.GetComponentInParent<BossHealth>();
 
         if (boss != null)
         {
-            Vector2 contact = other.ClosestPoint(transform.position);
-            boss.TakeDamage(stats.damage, new Vector3(contact.x, contact.y, transform.position.z));
+            boss.TakeDamage(stats.damage, hitPoint);
+            Release();
+            return;
+        }
+
+
+        EnemyHitStun enemy = other.GetComponentInParent<EnemyHitStun>();
+
+        if (enemy != null)
+        {
+            enemy.TakeHit(hitPoint);
             Release();
         }
     }
