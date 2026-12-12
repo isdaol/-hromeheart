@@ -53,3 +53,27 @@ I used AI to understand the assignment and translate technical information. I co
 
 - **Victory screen appeared at level start.** I turned VictoryOverlay on to add the button and saved the scene that way. Now I check it is off in every level scene before committing.
 - **Menu opened levels in the old order.** I had changed only Build Profiles, but the menu uses the levels array in MenuButtons. I fixed both.
+
+#### Dina: Saves + settings
+
+I used AI (Claude) to write most of the code, generate the star images and guide me through the Unity and GitHub steps. I chose what to add, tested every change in Unity myself and can explain how each script works.
+
+**Decisions**
+
+- **Level stars are saved in save.json as a list (LevelRecord).** JsonUtility cannot save a Dictionary, so each level is a record with its scene name and stars. Only the best result is kept, so replaying a level never lowers the stars.
+- **Stars come from hearts.** No heart lost = 3 stars, one lost = 2, otherwise 1. It is easy to understand and does not need extra data in every level.
+- **I did not change the save version.** New fields just get default values in old saves; raising the version would have wiped everyone's progress.
+- **Save backup.** The game writes to save.json.tmp first, copies the old file to save.bak and only then replaces save.json. I used Copy/Delete/Move because File.Replace is not reliable on mobile. On load: main file → backup → old PlayerPrefs → defaults.
+- **Stars in the level menu and a total counter (earned / possible).** The empty star (star22) is a separate image, because the first version blended into the background.
+- **Stars on the victory screen.** They are in the VictoryTimes prefab, so every level and the boss got them without editing scenes. The pop-in animation uses unscaled time because the game is paused (timeScale = 0) on that screen.
+- **Enemy fixes like in real platformers.** The player passes through enemies (new Enemy layer, Player×Enemy collision off), touching an enemy costs one heart with knockback, and player bullets make enemies flash for 2 seconds. Charger damage now checks collider overlap instead of physics contact.
+- **Wall jump is a separate script (WallJump.cs).** Player2D is Dasha's part, so I only added a small hook there; the component adds itself to the player, so no level scene had to change.
+
+**Problems**
+
+- **Merge conflict with Dasha's best-time records** in LevelProgress and SaveManager. I kept both: her time records and my stars.
+- **Stars covered the level buttons.** I moved them above the buttons.
+- **Charger killed the player instantly.** It had the "Enemy" tag, which Player2D treats as instant death. The player could also stand on enemy heads and get stuck, and Shooter had no collider, so bullets flew through it. All three are fixed.
+- **My first stun attempt broke Charger** (its collider got deleted in the scene). I rolled the scene back to main and redid the change.
+- **Victory stars touched the crown.** I made them smaller and moved them lower.
+- **Backup test:** I broke save.json on purpose; the game restored progress from save.bak and the stars stayed.
