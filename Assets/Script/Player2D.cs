@@ -69,8 +69,18 @@ public class Player2D : MonoBehaviour
         {
             bullets = new ObjectPool<Bullet>(
                 () => Instantiate(prototype),
-                actionOnRelease: bullet => bullet.gameObject.SetActive(false),
-                actionOnDestroy: bullet => Destroy(bullet.gameObject),
+                // При рестарте сцены пули уничтожаются раньше игрока,
+                // поэтому проверяем, что пуля ещё существует
+                actionOnRelease: bullet =>
+                {
+                    if (bullet != null)
+                        bullet.gameObject.SetActive(false);
+                },
+                actionOnDestroy: bullet =>
+                {
+                    if (bullet != null)
+                        Destroy(bullet.gameObject);
+                },
                 defaultCapacity: 16,
                 maxSize: 64);
             returnBullet = ReturnBullet;
@@ -88,6 +98,9 @@ public class Player2D : MonoBehaviour
 
     private void ReturnBullet(Bullet bullet)
     {
+        if (bullet == null)
+            return;
+
         if (bullets != null)
             bullets.Release(bullet);
         else
