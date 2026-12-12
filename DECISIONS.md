@@ -33,3 +33,21 @@
 - 2026-12-07 Codex prepared Google sample ad integrations. The health bonus is linked to the earned-reward callback, and the interstitial cooldown is stored separately from level progress.
 - 2026-12-07 The player bullet now returns to an object pool on impact or timeout. The previous build provides the baseline for the Profiler comparison.
 - 2026-12-07 The developer supplied a public contact address for the privacy policy. Phone measurements and test recordings still need to be recorded and documented by the developer.
+
+## Final Exam
+
+#### Dinara: Levels + balance 
+
+**Decisions**
+
+- **Boss is the last level.** Level4 was easier than the boss (0 deaths, rated 3 vs. 4), so I moved the boss to the end. The order has to be changed in two places: the levels array in MenuButtons and Build Profiles. New order: Physics Game, Level2, Level4, Level3 (boss).
+- **Double jump is a separate script (DoubleJump.cs).** Jumping lives in Player2D (Dasha's part), so to avoid conflicts I made a new script. The number of extra jumps and the force are set in LevelData, so I can turn it on or off per level without touching code. It unlocks before the boss so the player can dodge bullets.
+- **Boss phase 2 is in BossPhase2.cs.** The boss code is Daniyal's part, so I added only two small things to his scripts (HealthPercent and FireRateMultiplier). At 50% health the boss shoots 1.5x faster and turns red. Both values are in LevelData_03.
+- **"Next level" button on the victory screen (NextLevelButton.cs).** Before, players had to go back to the menu after every level. The button loads the next scene from Build Profiles, hides itself on the last level, and shows the same ad as "Back to menu".
+- **More spikes on Level4.** After moving the boss to the end, Level4 became too easy. I added a few spikes: average deaths went from 0 to 1.00 in my test (2.5 for new players).
+- **Balance based on new players.** I got faster with every pass, so my own numbers are lower than what a new player feels. I trust the numbers from two people who had never played (see balance_table.md).
+
+**Problems**
+
+- **Victory screen appeared at level start.** I turned VictoryOverlay on to add the button and saved the scene that way. Now I check it is off in every level scene before committing.
+- **Menu opened levels in the old order.** I had changed only Build Profiles, but the menu uses the levels array in MenuButtons. I fixed both.
