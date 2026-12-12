@@ -53,6 +53,10 @@ public class Patroller : MonoBehaviour
         if (Time.timeScale == 0f)
             return;
 
+        // Оглушён после попадания — ничего не делает
+        if (EnemyHitStun.Stunned(this))
+            return;
+
         ResolvePlayerReference();
 
         if (player == null)
@@ -157,6 +161,13 @@ public class Patroller : MonoBehaviour
     {
         if (stats == null)
             return;
+
+        // Оглушён — стоит на месте
+        if (EnemyHitStun.Stunned(this))
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            return;
+        }
 
         float speed = currentState == State.Chase
             ? stats.chaseSpeed

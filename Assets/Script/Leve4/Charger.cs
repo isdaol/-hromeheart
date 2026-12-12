@@ -74,6 +74,10 @@ public class Charger : MonoBehaviour
         if (Time.timeScale == 0f)
             return;
 
+        // Оглушён после попадания — ничего не делает
+        if (EnemyHitStun.Stunned(this))
+            return;
+
         if (player == null)
         {
             GameObject playerObject =
@@ -159,6 +163,14 @@ public class Charger : MonoBehaviour
 
     void FixedUpdate()
     {
+        // Оглушён — стоит на месте
+        if (EnemyHitStun.Stunned(this))
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.constraints = RigidbodyConstraints2D.FreezeAll;
+            return;
+        }
+
         bool canMoveByAI =
             currentState == State.Charge ||
             currentState == State.Return;
@@ -443,7 +455,8 @@ public class Charger : MonoBehaviour
     {
         if (currentState != State.Charge ||
             hasHitPlayerThisCharge ||
-            !IsOnScreen())
+            !IsOnScreen() ||
+            EnemyHitStun.Stunned(this))
         {
             return;
         }

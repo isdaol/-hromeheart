@@ -71,6 +71,10 @@ public class Shooter : MonoBehaviour
         if (Time.timeScale == 0f)
             return;
 
+        // Оглушён после попадания — не целится и не стреляет
+        if (EnemyHitStun.Stunned(this))
+            return;
+
         if (player == null)
         {
             GameObject playerObject =
