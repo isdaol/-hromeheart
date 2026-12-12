@@ -8,12 +8,14 @@ public static class LevelProgress
         public int Time { get; }
         public int BestTime { get; }
         public bool IsNewRecord { get; }
+        public int Stars { get; }
 
-        public Result(int time, int bestTime = 0, bool isNewRecord = false)
+        public Result(int time, int bestTime = 0, bool isNewRecord = false, int stars = 0)
         {
             Time = time;
             BestTime = bestTime;
             IsNewRecord = isNewRecord;
+            Stars = stars;
         }
     }
 
@@ -156,7 +158,7 @@ public static class LevelProgress
         }
 
         saveManager.SaveNow();
-        return new Result(time, bestTime, isNewRecord);
+        return new Result(time, bestTime, isNewRecord, stars);
     }
 
     private static LevelTimeRecord FindTimeRecord(SaveData data, string sceneName)
