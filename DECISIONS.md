@@ -38,6 +38,8 @@
 
 #### Dinara: Levels + balance 
 
+I used AI to understand the assignment and translate technical information. I completed the project changes and testing myself.
+
 **Decisions**
 
 - **Boss is the last level.** Level4 was easier than the boss (0 deaths, rated 3 vs. 4), so I moved the boss to the end. The order has to be changed in two places: the levels array in MenuButtons and Build Profiles. New order: Physics Game, Level2, Level4, Level3 (boss).
