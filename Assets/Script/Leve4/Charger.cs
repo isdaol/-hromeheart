@@ -27,6 +27,7 @@ public class Charger : MonoBehaviour
     private Animator animator;
     private SpriteRenderer spriteRenderer;
     private Collider2D bodyCollider;
+    private Collider2D playerCollider;
 
     private State currentState = State.Idle;
 
@@ -185,6 +186,8 @@ public class Charger : MonoBehaviour
 
             rb.linearVelocity =
                 chargeDirection * stats.chargeSpeed;
+
+            TryHitPlayer();
         }
         else if (currentState == State.Return)
         {
@@ -439,22 +442,28 @@ public class Charger : MonoBehaviour
         stateTimer = stats.cooldownTime;
     }
 
-    void OnCollisionStay2D(Collision2D collision)
+    // Игрок и Charger не сталкиваются физически (слой Enemy),
+    // поэтому удар рывком проверяем по пересечению рамок коллайдеров.
+    void TryHitPlayer()
     {
-        if (currentState != State.Charge ||
-            hasHitPlayerThisCharge ||
+        if (hasHitPlayerThisCharge ||
+            player == null ||
+            bodyCollider == null ||
             !IsOnScreen())
         {
             return;
         }
 
-        GameObject target = collision.gameObject;
+        if (playerCollider == null)
+            playerCollider = player.GetComponentInChildren<Collider2D>();
 
-        if (!target.CompareTag("Player"))
+        if (playerCollider == null ||
+            !bodyCollider.bounds.Intersects(playerCollider.bounds))
+        {
             return;
+        }
 
-        Health health =
-            target.GetComponentInParent<Health>();
+        Health health = player.GetComponentInParent<Health>();
 
         if (health == null)
             return;

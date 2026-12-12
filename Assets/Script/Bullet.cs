@@ -56,6 +56,17 @@ public class Bullet : MonoBehaviour
             Vector2 contact = other.ClosestPoint(transform.position);
             boss.TakeDamage(stats.damage, new Vector3(contact.x, contact.y, transform.position.z));
             Release();
+            return;
+        }
+
+        // Обычный враг: пуля исчезает, враг мигает
+        EnemyHitFlash enemy = other.GetComponentInParent<EnemyHitFlash>();
+
+        if (enemy != null)
+        {
+            Vector2 contact = other.ClosestPoint(transform.position);
+            enemy.TakeHit(new Vector3(contact.x, contact.y, transform.position.z));
+            Release();
         }
     }
 
