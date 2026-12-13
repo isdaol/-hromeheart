@@ -78,6 +78,18 @@ I used AI (Claude) to write most of the code, generate the star images and guide
 - **Victory stars touched the crown.** I made them smaller and moved them lower.
 - **Backup test:** I broke save.json on purpose; the game restored progress from save.bak and the stars stayed.
 
+#### Daniyal: Enemies and logic
+
+I used AI (Gemini) to generate the 2D enemy sprites matching our boss style, write the turret and drone scripts, and guide me through the Git workflow. I assembled the enemies in Unity, tuned their parameters, and tested them on Level4 myself.
+Decisions
+- Stationary turret with a separate rotating head (Turret.cs). Instead of rotating the whole sprite, I split the turret into a fixed base and a rotating cannon head so it stays grounded while aiming at the player within a set detection radius.
+- Patrolling drone with wall-bounce movement (WallBounceDrone.cs). Instead of setting up manual waypoint objects across the map, the drone flies horizontally and automatically flips direction upon hitting a wall (using a forward raycast and collision normal checks), shooting when the player enters its detection range.
+- Standalone enemy projectile script (TurretProjectile.cs). Adapted from BossProjectile.cs, removing the BossStats dependency so speed, damage, and lifetime can be tuned directly in the Inspector without touching boss balance.
+- Custom 2D sprites matching the boss art style. Generated side-view sprites for the turret base, rotating gun head, and flying drone using the same dark armor, red accents, and glowing orange plasma core palette as the boss so Level4 enemies look cohesive.
+Problems
+- 3D vs. 2D physics component conflict on Drone. I accidentally added a 3D Box Collider to the drone, which blocked adding Rigidbody 2D. Replaced it with Box Collider 2D and set gravity scale to 0 so the drone flies smoothly.
+- Git pull blocked by local Unity asset changes. Opening the project modified UniversalRenderPipelineGlobalSettings.asset and EditorBuildSettings.asset locally. Reverted those two files via git checkout before pulling and pushing my changes.
+
 #### Darya Iskakova — Data & Progression Developer
 
 I used Codex to help implement the player name label, reconcile the team's changes, and run Unity Editor checks on the integrated build.
