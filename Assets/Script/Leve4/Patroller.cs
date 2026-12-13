@@ -53,6 +53,21 @@ public class Patroller : MonoBehaviour
         if (Time.timeScale == 0f)
             return;
 
+        // Оглушён после попадания: стоит и не атакует
+        if (EnemyHitFlash.Stunned(this))
+        {
+            moveDirection = 0f;
+
+            if (currentState == State.AttackWindUp)
+            {
+                currentState = State.Chase;
+                animator.ResetTrigger("Attack");
+            }
+
+            UpdateAnimator();
+            return;
+        }
+
         ResolvePlayerReference();
 
         if (player == null)
@@ -157,6 +172,12 @@ public class Patroller : MonoBehaviour
     {
         if (stats == null)
             return;
+
+        if (EnemyHitFlash.Stunned(this))
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            return;
+        }
 
         float speed = currentState == State.Chase
             ? stats.chaseSpeed

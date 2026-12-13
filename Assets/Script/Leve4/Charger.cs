@@ -75,6 +75,19 @@ public class Charger : MonoBehaviour
         if (Time.timeScale == 0f)
             return;
 
+        // Оглушён после попадания: рывок прерывается, потом идёт домой
+        if (EnemyHitFlash.Stunned(this))
+        {
+            if (currentState == State.WindUp ||
+                currentState == State.Charge)
+            {
+                StartReturn();
+            }
+
+            UpdateAnimator();
+            return;
+        }
+
         if (player == null)
         {
             GameObject playerObject =
@@ -160,6 +173,13 @@ public class Charger : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (EnemyHitFlash.Stunned(this))
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.constraints = RigidbodyConstraints2D.FreezeAll;
+            return;
+        }
+
         bool canMoveByAI =
             currentState == State.Charge ||
             currentState == State.Return;
