@@ -111,6 +111,7 @@ public class Player2D : MonoBehaviour
     {
         levelStartedAt = Time.timeAsDouble;
         GameParticles.Prepare();
+        ReviveController.Instance?.RecordSafePosition(transform.position);
         remainingCoins.UnionWith(GameObject.FindGameObjectsWithTag("Coin"));
         Debug.Log("Coins in this level: " + remainingCoins.Count);
 
@@ -179,6 +180,8 @@ public class Player2D : MonoBehaviour
 
         if (transform.position.y < -6f)
         {
+            if (ReviveController.Instance != null && ReviveController.Instance.TryOfferRevive(transform.position))
+                return;
             Debug.Log("Player fell!");
             GameSounds.RestartAfterDefeat(transform.position);
         }
@@ -323,16 +326,23 @@ public class Player2D : MonoBehaviour
             onGround = true;
             animator.SetBool("IsJumping", false);
             PlayLandingEffect(other);
+            ReviveController.Instance?.RecordSafePosition(transform.position);
         }
 
         if (other.gameObject.CompareTag("Enemy"))
         {
+            if (ReviveController.Instance != null && ReviveController.Instance.TryOfferRevive(transform.position))
+                return;
+
             Debug.Log("Game over");
             GameSounds.RestartAfterDefeat(transform.position);
         }
 
         if (other.gameObject.CompareTag("Spikes"))
         {
+            if (ReviveController.Instance != null && ReviveController.Instance.TryOfferRevive(transform.position))
+                return;
+
             Debug.Log("You hit the spikes!");
             GameSounds.RestartAfterDefeat(transform.position);
         }
