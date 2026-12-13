@@ -58,6 +58,9 @@ public class ReviveController : MonoBehaviour
             return false;
     #endif
 
+        if (revivePanel.activeSelf)
+            return true;
+
         pendingDeathPosition = deathPosition;
         LastHeartFeedback.Cancel();
         Time.timeScale = 0f;
@@ -68,30 +71,24 @@ public class ReviveController : MonoBehaviour
 
     private void OnWatchAdClicked()
     {
-    #if UNITY_EDITOR
-        usedReviveThisRun = true;
-        if (revivePanel != null)
-            revivePanel.SetActive(false);
+        if (usedReviveThisRun || !revivePanel.activeSelf)
+            return;
 
+#if UNITY_EDITOR
+        CompleteRevive();
+#else
+        if (!ReleaseAds.TryShowReward(CompleteRevive))
+            DeclineRevive();
+#endif
+    }
+
+    private void CompleteRevive()
+    {
+        usedReviveThisRun = true;
+        revivePanel.SetActive(false);
         Time.timeScale = 1f;
         GameSounds.SetPaused(false);
         RevivePlayer();
-        return;
-    #endif
-
-        bool started = ReleaseAds.TryShowReward(() =>
-        {
-            usedReviveThisRun = true;
-            if (revivePanel != null)
-                revivePanel.SetActive(false);
-
-            Time.timeScale = 1f;
-            GameSounds.SetPaused(false);
-            RevivePlayer();
-        });
-
-        if (!started)
-            DeclineRevive();
     }
 
     public void DeclineRevive()

@@ -51,6 +51,7 @@ public static class GameLocalization
             ["best_time"] = ("Best", "Рекорд", "Рекорд"),
             ["new_record"] = ("New record!", "Новый рекорд!", "Жаңа рекорд!"),
             ["back_to_main_menu"] = ("Back to main menu", "В главное меню", "Басты мәзірге"),
+            ["next_level"] = ("Next Level", "Следующий уровень", "Келесі деңгей"),
             ["timer"] = ("Time: {0}", "Время: {0}", "Уақыт: {0}"),
             ["enter_portal"] = ("Enter the portal", "Войди в портал", "Порталға кір"),
             ["help_guide"] = (EnglishGuide, RussianGuide, KazakhGuide)

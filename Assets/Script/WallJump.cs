@@ -32,17 +32,9 @@ public class WallJump : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Player2D player;
 
-    private bool jumpRequested;
     private float lastWallTime = -10f;
     private float lastGroundTime = -10f;
     private float wallSide;          // +1 = стена справа, -1 = стена слева
-    private int wallJumpFrame = -1;
-
-    // Касается стены в воздухе — DoubleJump в этот момент не срабатывает
-    public bool CanWallJump =>
-        wallJumpFrame == Time.frameCount ||
-        (Time.time - lastWallTime <= graceTime &&
-         Time.time - lastGroundTime > graceTime);
 
     void Awake()
     {
@@ -52,46 +44,25 @@ public class WallJump : MonoBehaviour
         player = GetComponent<Player2D>();
     }
 
-    // Вызывается PlayerInput (так же, как OnJump в Player2D и DoubleJump)
-    public void OnJump()
+    public bool TryJump()
     {
-        jumpRequested = true;
-    }
+        if (!isActiveAndEnabled ||
+            Time.time - lastWallTime > graceTime ||
+            Time.time - lastGroundTime <= graceTime)
+            return false;
 
-    void Update()
-    {
-        if (Time.timeScale == 0f)
-        {
-            jumpRequested = false;
-            return;
-        }
+        float direction = -wallSide;
+        rb.linearVelocity = new Vector2(direction * pushAwayForce, jumpUpForce);
+        if (player != null)
+            player.LockHorizontalControl(controlLockTime);
+        if (spriteRenderer != null)
+            spriteRenderer.flipX = direction < 0f;
+        if (animator != null)
+            animator.SetBool("IsJumping", true);
 
-        if (jumpRequested && CanWallJump)
-        {
-            float direction = -wallSide;
-
-            rb.linearVelocity = new Vector2(
-                direction * pushAwayForce,
-                jumpUpForce
-            );
-
-            if (player != null)
-                player.LockHorizontalControl(controlLockTime);
-
-            if (spriteRenderer != null)
-                spriteRenderer.flipX = direction < 0f;
-
-            if (animator != null)
-                animator.SetBool("IsJumping", true);
-
-            GameSounds.PlayJump();
-
-            // Чтобы не оттолкнуться от той же стены два раза подряд
-            lastWallTime = -10f;
-            wallJumpFrame = Time.frameCount;
-        }
-
-        jumpRequested = false;
+        GameSounds.PlayJump();
+        lastWallTime = float.NegativeInfinity;
+        return true;
     }
 
     void FixedUpdate()
@@ -109,7 +80,11 @@ public class WallJump : MonoBehaviour
         }
     }
 
-    void OnCollisionStay2D(Collision2D collision)
+    void OnCollisionEnter2D(Collision2D collision) => RecordContacts(collision);
+
+    void OnCollisionStay2D(Collision2D collision) => RecordContacts(collision);
+
+    private void RecordContacts(Collision2D collision)
     {
         if (collision.collider.isTrigger)
             return;

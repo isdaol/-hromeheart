@@ -7,6 +7,40 @@ public class PlayerProfile : MonoBehaviour
 
     public Color[] colors = { Color.red, Color.blue, Color.green };
 
+    public static void ShowNameAbove(SpriteRenderer sprite)
+    {
+        SaveManager saveManager = SaveManager.Instance;
+        string playerName = saveManager != null ? saveManager.Data?.playerName?.Trim() : null;
+        if (sprite == null || string.IsNullOrEmpty(playerName))
+            return;
+
+        GameObject label = new GameObject("Player Name", typeof(RectTransform), typeof(TextMeshPro));
+        Bounds bounds = sprite.bounds;
+        label.transform.position = new Vector3(sprite.transform.position.x, bounds.max.y + 0.15f, bounds.center.z);
+        label.transform.SetParent(sprite.transform, true);
+
+        TextMeshPro text = label.GetComponent<TextMeshPro>();
+        text.rectTransform.pivot = new Vector2(0.5f, 0f);
+        text.rectTransform.sizeDelta = new Vector2(4.8f, 0.65f);
+        text.alignment = TextAlignmentOptions.Bottom;
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+        text.overflowMode = TextOverflowModes.Ellipsis;
+        text.enableAutoSizing = true;
+        text.fontSizeMin = 2.2f;
+        text.fontSizeMax = 3.5f;
+        text.richText = false;
+        text.parseCtrlCharacters = false;
+        text.color = Color.white;
+        text.sortingLayerID = sprite.sortingLayerID;
+        text.sortingOrder = sprite.sortingOrder + 1;
+
+        Material outline = Resources.Load<Material>("Fonts & Materials/LiberationSans SDF - Outline");
+        if (outline != null)
+            text.fontSharedMaterial = outline;
+
+        text.text = playerName;
+    }
+
     void Start()
     {
         SaveManager saveManager = SaveManager.Instance;

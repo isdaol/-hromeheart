@@ -5,11 +5,15 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Button))]
 public class NextLevelButton : MonoBehaviour
 {
-    private bool loading;
+    private int nextLevelIndex;
+    private Player2D player;
 
     void Awake()
     {
-        if (!HasNextLevel())
+        int levelIndex = gameObject.scene.buildIndex;
+        nextLevelIndex = levelIndex + 1;
+        player = FindAnyObjectByType<Player2D>();
+        if (levelIndex < 0 || nextLevelIndex >= SceneManager.sceneCountInBuildSettings || player == null)
         {
             gameObject.SetActive(false);
             return;
@@ -18,31 +22,9 @@ public class NextLevelButton : MonoBehaviour
         GetComponent<Button>().onClick.AddListener(LoadNextLevel);
     }
 
-    private static int NextSceneIndex()
-    {
-        return SceneManager.GetActiveScene().buildIndex + 1;
-    }
-
-    private static bool HasNextLevel()
-    {
-        return NextSceneIndex() < SceneManager.sceneCountInBuildSettings;
-    }
-
     private void LoadNextLevel()
     {
-        if (loading)
-            return; 
-        loading = true;
-
-        int next = NextSceneIndex();
-
-        System.Action load = () =>
-        {
-            Time.timeScale = 1f; 
-            SceneManager.LoadScene(next);
-        };
-
-        if (!ReleaseAds.TryShowBetweenLevels(load))
-            load();
+        if (player != null)
+            player.LeaveLevel(() => SceneManager.LoadScene(nextLevelIndex));
     }
 }

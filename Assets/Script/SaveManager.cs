@@ -83,7 +83,16 @@ public class SaveManager : MonoBehaviour
 
         if (!File.Exists(SaveFilePath) && !File.Exists(BackupFilePath))
         {
-            Data = CreateDataFromOldPlayerPrefs();
+            if (TryReadPreviousProductSave(out SaveData previousData))
+            {
+                Data = previousData;
+                NormalizeData();
+            }
+            else
+            {
+                Data = CreateDataFromOldPlayerPrefs();
+            }
+
             SaveNow();
             return;
         }
@@ -95,6 +104,22 @@ public class SaveManager : MonoBehaviour
 
         Data = CreateDefaultData();
         SaveNow();
+    }
+
+    private bool TryReadPreviousProductSave(out SaveData data)
+    {
+        data = null;
+        string directory = Application.persistentDataPath;
+        if (Path.GetFileName(directory) != "Chromeheart")
+            return false;
+
+        string parent = Path.GetDirectoryName(directory);
+        if (string.IsNullOrEmpty(parent))
+            return false;
+
+        string previousDirectory = Path.Combine(parent, "My project (1)");
+        return TryReadSave(Path.Combine(previousDirectory, "save.json"), out data) ||
+               TryReadSave(Path.Combine(previousDirectory, "save.bak"), out data);
     }
 
     bool TryReadSave(string path, out SaveData data)

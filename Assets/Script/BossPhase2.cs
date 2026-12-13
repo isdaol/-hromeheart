@@ -30,10 +30,11 @@ public class BossPhase2 : MonoBehaviour
 
     void Update()
     {
-        if (phase2Started)
+        if (phase2Started || Time.timeScale == 0f)
             return;
 
-        if (health.HealthPercent <= levelData.bossPhase2HealthPercent)
+        float healthPercent = health.HealthPercent;
+        if (healthPercent > 0f && healthPercent <= levelData.bossPhase2HealthPercent)
             StartPhase2();
     }
 

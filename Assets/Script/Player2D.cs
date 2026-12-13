@@ -27,10 +27,12 @@ public class Player2D : MonoBehaviour
     private Rigidbody2D rb;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
+    private DoubleJump doubleJump;
+    private WallJump wallJump;
     private SurvivalTimer survivalTimer;
     private GameObject exitPortal;
 
-    private bool onGround;
+    private readonly HashSet<Collider2D> groundContacts = new HashSet<Collider2D>();
     private float nextLandingEffectTime;
     private double levelStartedAt;
     private int coins;
@@ -60,10 +62,11 @@ public class Player2D : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        doubleJump = GetComponent<DoubleJump>();
 
-        // Прыжок от стены — отдельный компонент, добавляется автоматически
-        if (GetComponent<WallJump>() == null)
-            gameObject.AddComponent<WallJump>();
+        wallJump = GetComponent<WallJump>();
+        if (wallJump == null)
+            wallJump = gameObject.AddComponent<WallJump>();
 
         if (bulletPrefab != null && bulletPrefab.TryGetComponent(out Bullet prototype))
         {
@@ -109,6 +112,7 @@ public class Player2D : MonoBehaviour
 
     void Start()
     {
+        PlayerProfile.ShowNameAbove(spriteRenderer);
         levelStartedAt = Time.timeAsDouble;
         GameParticles.Prepare();
         ReviveController.Instance?.RecordSafePosition(transform.position);
@@ -133,7 +137,8 @@ public class Player2D : MonoBehaviour
 
     public void OnJump()
     {
-        jumpRequested = true;
+        if (!completingLevel && Time.timeScale > 0f)
+            jumpRequested = true;
     }
 
     public void OnFire()
@@ -154,22 +159,11 @@ public class Player2D : MonoBehaviour
 
         float x = moveInput.x;
 
-        if (x > 0)
-            spriteRenderer.flipX = false;
-        else if (x < 0)
-            spriteRenderer.flipX = true;
+        if (x != 0f && Time.time >= horizontalLockUntil)
+            spriteRenderer.flipX = x < 0f;
 
-        if (jumpRequested && onGround)
-        {
-            rb.linearVelocity = new Vector2(
-                rb.linearVelocity.x,
-                stats.jumpForce
-            );
-
-            onGround = false;
-            animator.SetBool("IsJumping", true);
-            GameSounds.PlayJump();
-        }
+        if (jumpRequested)
+            TryJump();
 
         jumpRequested = false;
 
@@ -182,9 +176,36 @@ public class Player2D : MonoBehaviour
         {
             if (ReviveController.Instance != null && ReviveController.Instance.TryOfferRevive(transform.position))
                 return;
+
             Debug.Log("Player fell!");
             GameSounds.RestartAfterDefeat(transform.position);
         }
+    }
+
+    private void TryJump()
+    {
+        if (groundContacts.Count > 0)
+        {
+            groundContacts.Clear();
+            Jump(stats.jumpForce);
+            return;
+        }
+
+        if (wallJump != null && wallJump.TryJump())
+            return;
+
+        if (doubleJump != null && doubleJump.TryConsumeAirJump(out float jumpForce))
+        {
+            Jump(jumpForce);
+            GameParticles.PlayLanding(transform.position);
+        }
+    }
+
+    private void Jump(float jumpForce)
+    {
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+        animator.SetBool("IsJumping", true);
+        GameSounds.PlayJump();
     }
 
     void FixedUpdate()
@@ -305,25 +326,31 @@ public class Player2D : MonoBehaviour
 
     public void ReturnToMainMenu()
     {
+        LeaveLevel(() => SceneManager.LoadScene("Main menu"));
+    }
+
+    public void LeaveLevel(Action loadScene)
+    {
         if (leavingLevel)
             return;
         leavingLevel = true;
 
-        if (!ReleaseAds.TryShowBetweenLevels(LoadMainMenu))
-            LoadMainMenu();
-    }
+        void ResumeAndLoad()
+        {
+            Time.timeScale = 1f;
+            loadScene();
+        }
 
-    private static void LoadMainMenu()
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene("Main menu");
+        if (!ReleaseAds.TryShowBetweenLevels(ResumeAndLoad))
+            ResumeAndLoad();
     }
 
     void OnCollisionEnter2D(Collision2D other)
     {
-        if (other.gameObject.CompareTag("Ground"))
+        if (other.gameObject.CompareTag("Ground") && HasGroundContact(other))
         {
-            onGround = true;
+            groundContacts.Add(other.collider);
+            doubleJump?.ResetAirJumps();
             animator.SetBool("IsJumping", false);
             PlayLandingEffect(other);
             ReviveController.Instance?.RecordSafePosition(transform.position);
@@ -346,6 +373,22 @@ public class Player2D : MonoBehaviour
             Debug.Log("You hit the spikes!");
             GameSounds.RestartAfterDefeat(transform.position);
         }
+    }
+
+    void OnCollisionExit2D(Collision2D other)
+    {
+        groundContacts.Remove(other.collider);
+    }
+
+    private static bool HasGroundContact(Collision2D collision)
+    {
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            if (collision.GetContact(i).normal.y > 0.5f)
+                return true;
+        }
+
+        return false;
     }
 
     private void PlayLandingEffect(Collision2D collision)
