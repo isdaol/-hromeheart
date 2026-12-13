@@ -50,7 +50,6 @@ public class Bullet : MonoBehaviour
             return;
 
         BossHealth boss = other.GetComponentInParent<BossHealth>();
-
         if (boss != null)
         {
             Vector2 contact = other.ClosestPoint(transform.position);
@@ -59,9 +58,18 @@ public class Bullet : MonoBehaviour
             return;
         }
 
-        // Обычный враг: пуля исчезает, враг мигает
-        EnemyHitFlash enemy = other.GetComponentInParent<EnemyHitFlash>();
+        // Обычный враг со здоровьем: получает урон и умирает при 0 HP
+        EnemyHealth enemyHealth = other.GetComponentInParent<EnemyHealth>();
+        if (enemyHealth != null)
+        {
+            Vector2 contact = other.ClosestPoint(transform.position);
+            enemyHealth.TakeDamage(stats.damage, new Vector3(contact.x, contact.y, transform.position.z));
+            Release();
+            return;
+        }
 
+        // Запасной вариант, если на враге висит только EnemyHitFlash без EnemyHealth
+        EnemyHitFlash enemy = other.GetComponentInParent<EnemyHitFlash>();
         if (enemy != null)
         {
             Vector2 contact = other.ClosestPoint(transform.position);

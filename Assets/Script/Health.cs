@@ -122,8 +122,18 @@ public class Health : MonoBehaviour
 
     void Die()
     {
-        Debug.Log("Game Over! Restarting level.");
+        if (ReviveController.Instance != null && ReviveController.Instance.TryOfferRevive(transform.position))
+            return;
 
+        Debug.Log("Game Over! Restarting level.");
         GameSounds.RestartAfterDefeat(transform.position);
+    }
+
+    public void ReviveWithOneHeart()
+    {
+        currentHealth = 1;
+        UpdateHearts();
+        StopAllCoroutines();
+        StartCoroutine(InvincibilityCoroutine(false));
     }
 }

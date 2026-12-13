@@ -97,6 +97,9 @@ public class BossHealth : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
+            if (ReviveController.Instance != null && ReviveController.Instance.TryOfferRevive(collision.transform.position))
+                return;
+
             GameSounds.RestartAfterDefeat(collision.transform.position);
         }
     }
