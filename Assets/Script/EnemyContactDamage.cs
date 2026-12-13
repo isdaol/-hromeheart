@@ -31,6 +31,10 @@ public class EnemyContactDamage : MonoBehaviour
         if (!FindPlayer() || playerHealth.CurrentHealth <= 0)
             return;
 
+        // Оглушённый (мигающий) враг не ранит касанием
+        if (EnemyHitFlash.Stunned(this))
+            return;
+
         if (!IsTouchingPlayer())
             return;
 

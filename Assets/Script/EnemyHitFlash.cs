@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 // Обычный враг мигает, когда в него попала пуля игрока.
-// Враг не умирает и не замирает — это только визуальный отклик на попадание.
+// Пока враг мигает, он оглушён: стоит на месте и не наносит урон.
 public class EnemyHitFlash : MonoBehaviour
 {
     [Header("Hit Flash")]
@@ -17,6 +17,17 @@ public class EnemyHitFlash : MonoBehaviour
     private SpriteRenderer[] renderers;
     private Color[] originalColors;
     private Coroutine flashRoutine;
+    private float flashUntil;
+
+    // Враг мигает = враг оглушён
+    public bool IsStunned => Time.time < flashUntil;
+
+    // Удобная проверка для скриптов врагов: EnemyHitFlash.Stunned(this)
+    public static bool Stunned(Component enemy)
+    {
+        EnemyHitFlash flash = enemy.GetComponent<EnemyHitFlash>();
+        return flash != null && flash.IsStunned;
+    }
 
     void Awake()
     {
@@ -35,6 +46,7 @@ public class EnemyHitFlash : MonoBehaviour
         if (flashRoutine != null)
             StopCoroutine(flashRoutine);
 
+        flashUntil = Time.time + flashDuration;
         flashRoutine = StartCoroutine(Flash());
     }
 
