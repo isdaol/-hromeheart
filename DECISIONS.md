@@ -77,3 +77,21 @@ I used AI (Claude) to write most of the code, generate the star images and guide
 - **My first stun attempt broke Charger** (its collider got deleted in the scene). I rolled the scene back to main and redid the change.
 - **Victory stars touched the crown.** I made them smaller and moved them lower.
 - **Backup test:** I broke save.json on purpose; the game restored progress from save.bak and the stars stayed.
+
+#### Darya Iskakova — Data & Progression Developer
+
+I used Codex to help implement the player name label, reconcile the team's changes, and run Unity Editor checks on the integrated build.
+
+**Decisions**
+
+- **Level data and balance.** I moved player, enemy, projectile, hazard, and boss settings into `ScriptableObject` assets so we can adjust game balance in the Unity Inspector. I used `LevelData` to keep each scene's objective and hazard settings together.
+- **Level completion and unlocks.** I connected portal exits and the boss fight to the same progression system. Finishing a level unlocks the next one. On a survival stage, collecting every coin or reaching the end of the timer opens the portal.
+- **Clear times and personal bests.** I added per-level times in hundredths of a second and used scene names as the keys in the save file. The level selection screen shows each personal best, and the victory screen shows the current clear time and highlights a new record. During integration, I kept Dina's star records alongside the time records.
+- **Player name.** I connected the name saved in Settings to a label that follows the robot in all four levels. The label is hidden when the name field is blank.
+
+**Problems and checks**
+
+- **The menu and build could use different level orders.** I aligned the menu, build scenes, and Next Level button with Dinara's order. The Unity Editor checks confirmed the sequence from Physics Game to Level2, then Level4, then the boss in Level3.
+- **Renaming the project changed the save folder.** I added a migration for the previous desktop save. On the first launch with an empty save folder, the game can copy progress and settings from the old save or its backup. The Unity Editor check confirmed that the saved name and unlocked levels loaded under `Chromeheart` and that the original save file was preserved.
+
+[Data and saves](https://github.com/isdaol/-hromeheart/commit/30389a7) · [Level time records](https://github.com/isdaol/-hromeheart/commit/2a077d1) · [Final integration](https://github.com/isdaol/-hromeheart/commit/9beaa05cfe160470477cc6e65c7b29f26583099d)
