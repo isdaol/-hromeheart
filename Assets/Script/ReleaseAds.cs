@@ -169,7 +169,7 @@ public sealed class ReleaseAds : MonoBehaviour
         if (banner != null)
             return;
 
-        var menuBanner = new BannerView(BannerUnit, AdSize.Banner, AdPosition.Top);
+        var menuBanner = new BannerView(BannerUnit, AdSize.Banner, AdPosition.bottom);
         banner = menuBanner;
         menuBanner.OnBannerAdLoadFailed += error => OnMainThread(() =>
         {
