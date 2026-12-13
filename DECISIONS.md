@@ -108,3 +108,20 @@ I used Codex to help implement the player name label, reconcile the team's chang
 - **Renaming the project changed the save folder.** I added a migration for the previous desktop save. On the first launch with an empty save folder, the game can copy progress and settings from the old save or its backup. The Unity Editor check confirmed that the saved name and unlocked levels loaded under `Chromeheart` and that the original save file was preserved.
 
 [Data and saves](https://github.com/isdaol/-hromeheart/commit/30389a7) · [Level time records](https://github.com/isdaol/-hromeheart/commit/2a077d1) · [Final integration](https://github.com/isdaol/-hromeheart/commit/9beaa05cfe160470477cc6e65c7b29f26583099d)
+
+#### Zhangir: Revive mechanic + Android build & ads
+
+I used AI (Gemini) to design the rewarded-ad revive logic, configure the UI prefab across scenes, and guide me through Git conflict resolution and Android .aab and .apk builds. I implemented the scripts, set up the UI in Unity, and tested the builds on my phone xiaomi.
+
+**Decisions**
+- **Unified enemy health system (`EnemyHealth.cs`).** Initially, enemies could not be killed by player shots. I implemented EnemyHealth.cs so enemies take bullet damage and get destroyed properly, and replaced legacy enemy scripts/components and `OnClick` / event bindings on existing enemies across the levels.
+- **Centralized revive controller ReviveController.cs** Instead of duplicating ad callbacks in every death handler, I created a singleton `ReviveController` that pauses the game, and connects to the existing rewarded ad callback to restore 1 heart once per run.
+- **Safe-position respawn and temporary invulnerability.** In Player2D.cs, the player's last grounded position is recorded whenever landing on ground (and at level start). Upon reviving, the player is moved back to that safe spot with zeroed velocity and receives standard post-hit invincibility in `Health.cs` so pits, spikes, or nearby enemies do not cause an instant second death.
+- **Reusable ReviveOverlay prefab across all levels.** I duplicated pauseOverlay to preserve the game's visual style and SafeArea layout, converted it into prefab, and deployed it across all scenes.
+- **Bottom-aligned banner ad ReleaseAds.cs.** During Android APK testing, the top banner overlapped upper gameplay elements, so I changed initialization from Top to Bottom. 
+
+**Problems**
+- **Invincible legacy enemies.** Older enemy objects ignored player bullets due to outdated scripts and event bindings. Adding `EnemyHealth.cs` and rebinding their components and `OnClick` / event callbacks resolved the issue so all enemies can be defeated.
+- **Revive panel could not be tested in the Unity Editor.** I added a `#if UNITY_EDITOR` testing branch in `ReviveController.cs` so UI layout and respawn behavior could be verified before building for Android.
+- **Watch-ad button was hidden and layout stretched on wider scenes.** After duplicating `PauseOverlay`, `RewardHeartButton` was disabled by default and `ReviveOverlay` lacked full-screen stretch anchors on some canvases. I enabled the button, set `Stretch` anchors on `ReviveOverlay`, placed it last in the `Canvas` hierarchy, and applied prefab overrides across all levels.
+- **Git merge conflicts and generated Android template files.** Switching platforms to Android generated local Gradle templates, `Build Profiles/Android.asset`, and an accidental nested repo folder. I cleaned up untracked build artifacts, aborted the stuck merge, reset to `origin/main`, and isolated changes in clean `feature/` branches.
