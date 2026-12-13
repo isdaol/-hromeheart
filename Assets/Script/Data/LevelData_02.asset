@@ -30,3 +30,7 @@ MonoBehaviour:
   - {x: 0.5, y: 1}
   - {x: 0.7, y: 1}
   - {x: 0.9, y: 1}
+  extraAirJumps: 1
+  airJumpForce: 8
+  bossPhase2HealthPercent: 0.5
+  bossPhase2FireRateMultiplier: 1.5

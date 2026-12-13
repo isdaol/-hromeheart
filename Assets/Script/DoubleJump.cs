@@ -10,8 +10,8 @@ public class DoubleJump : MonoBehaviour
     private Animator animator;
     private WallJump wallJump;
 
-    private int groundContacts;   
-    private int airJumpsLeft;     
+    private int groundContacts;
+    private int airJumpsLeft;
     private bool jumpRequested;
 
     void Awake()
@@ -27,6 +27,7 @@ public class DoubleJump : MonoBehaviour
         }
     }
 
+    // Можно вызывать из UI-кнопки или Unity Input System
     public void OnJump()
     {
         jumpRequested = true;
@@ -38,6 +39,12 @@ public class DoubleJump : MonoBehaviour
         {
             jumpRequested = false;
             return;
+        }
+
+        // Поддержка нажатия Space с клавиатуры
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            jumpRequested = true;
         }
 
         bool inAir = groundContacts == 0;
@@ -61,7 +68,7 @@ public class DoubleJump : MonoBehaviour
                 animator.SetBool("IsJumping", true);
 
             GameSounds.PlayJump();
-            GameParticles.PlayLanding(transform.position); 
+            GameParticles.PlayLanding(transform.position);
         }
 
         jumpRequested = false;
@@ -69,12 +76,19 @@ public class DoubleJump : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D other)
     {
-
         if (levelData == null || !other.gameObject.CompareTag("Ground"))
             return;
 
-        groundContacts++;
-        airJumpsLeft = levelData.extraAirJumps; 
+        // Проверяем, что персонаж приземлился на пол сверху, а не ударился головой или боком
+        foreach (ContactPoint2D contact in other.contacts)
+        {
+            if (contact.normal.y > 0.5f)
+            {
+                groundContacts++;
+                airJumpsLeft = levelData.extraAirJumps;
+                break;
+            }
+        }
     }
 
     void OnCollisionExit2D(Collision2D other)
