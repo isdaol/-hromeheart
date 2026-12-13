@@ -1005,6 +1005,7 @@ GameObject:
   - component: {fileID: 900000100}
   - component: {fileID: 900000101}
   - component: {fileID: 900000201}
+  - component: {fileID: 900000204}
   m_Layer: 7
   m_Name: Shooter
   m_TagString: Untagged
@@ -2298,6 +2299,7 @@ GameObject:
   - component: {fileID: 366256835}
   - component: {fileID: 900000102}
   - component: {fileID: 900000200}
+  - component: {fileID: 900000205}
   m_Layer: 7
   m_Name: Patroller
   m_TagString: Untagged
@@ -4264,6 +4266,7 @@ GameObject:
   - component: {fileID: 720851959}
   - component: {fileID: 900000103}
   - component: {fileID: 900000202}
+  - component: {fileID: 900000203}
   m_Layer: 7
   m_Name: Charger
   m_TagString: Untagged
@@ -5622,6 +5625,45 @@ MonoBehaviour:
   damage: 1
   knockback: {x: 6, y: 5}
   knockbackControlLock: 0.25
+--- !u!114 &900000203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 720851955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e80dc95ec851e6b47910e529bc5d0612, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHealth: 5
+--- !u!114 &900000204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 140293033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e80dc95ec851e6b47910e529bc5d0612, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHealth: 5
+--- !u!114 &900000205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 366256831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e80dc95ec851e6b47910e529bc5d0612, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHealth: 5
 --- !u!1 &937919700
 GameObject:
   m_ObjectHideFlags: 0
@@ -11280,7 +11322,11 @@ PrefabInstance:
   m_Modification:
     serializedVersion: 3
     m_TransformParent: {fileID: 9910000302}
-    m_Modifications: []
+    m_Modifications:
+    - target: {fileID: 2750441400161050807, guid: 63ad9754b23b429ca36eb632ed77afa9, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294964684
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
